@@ -5,6 +5,7 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS). `sw.js` is 
 ## Layout shell
 - `html`/`body` are `position:fixed; overflow:hidden`. Only `#app` scrolls. The document must never scroll: iOS standalone mode strands `position:fixed` bars mid-screen after the keyboard closes. Use `scrollTopApp()` / `SC()`, never `window.scrollTo`.
 - `.nav` is in normal flex flow at the bottom of `body`, not fixed.
+- `body` height comes from `--appH`, set by `fitShell()`. iOS 26 standalone reports a viewport shorter than the screen, so in standalone the screen height is used. `.sb`, `.rest`, `.toast` and `.sheet` are `position:absolute` inside `body`, never `fixed`, so they follow the shell.
 - `html.kb` is toggled by the focus watcher in boot. It hides `.nav` and `.sb`, and moves the rest pill and toasts to the top while a field has focus.
 
 ## Logger state model
