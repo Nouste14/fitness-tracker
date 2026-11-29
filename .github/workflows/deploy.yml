@@ -27,7 +27,7 @@ jobs:
       - name: Bump SW cache version
         run: |
           TIMESTAMP=$(date +%s)
-          sed -i "s/const CACHE = 'nour-fitness-[^']*'/const CACHE = 'nour-fitness-$TIMESTAMP'/" sw.js
+          sed -i "s/const VERSION = 'nourfit-[^']*'/const VERSION = 'nourfit-$TIMESTAMP'/" sw.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
