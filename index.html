@@ -46,7 +46,7 @@ html{background:var(--bg);height:100%;overflow:hidden}
    closes or a momentum scroll; with nothing scrolling at document level
    there is no offset for them to get stuck at. */
 body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,system-ui,sans-serif;
-  font-size:15px;line-height:1.45;font-weight:450;position:fixed;inset:0;overflow:hidden;
+  font-size:15px;line-height:1.45;font-weight:450;position:fixed;top:0;left:0;right:0;height:var(--appH,100%);overflow:hidden;
   display:flex;flex-direction:column;overscroll-behavior:none;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   font-feature-settings:'tnum' 1,'cv05' 1}
@@ -192,7 +192,7 @@ select.in{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 .notice.boxed{background:var(--lift);border:none;border-radius:12px;padding:15px 16px;margin-top:16px}
 
 /* ── TOAST ── */
-.toast{position:fixed;left:50%;bottom:calc(78px + var(--safe));transform:translateX(-50%) translateY(14px);
+.toast{position:absolute;left:50%;bottom:calc(78px + var(--safe));transform:translateX(-50%) translateY(14px);
   display:flex;align-items:center;gap:14px;
   background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:11px;font-size:14px;font-weight:600;
   z-index:900;opacity:0;pointer-events:none;transition:all .3s var(--ease);max-width:calc(100% - 40px);
@@ -205,7 +205,7 @@ select.in{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 
 /* ── SHEET ── */
-.sheet{position:fixed;inset:0;z-index:800;display:none;align-items:flex-end;justify-content:center;
+.sheet{position:absolute;inset:0;z-index:800;display:none;align-items:flex-end;justify-content:center;
   background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
 .sheet.on{display:flex;animation:in .22s}
 .sheet-in{background:var(--bg);width:100%;max-width:540px;border-radius:22px 22px 0 0;max-height:90vh;
@@ -344,7 +344,7 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 .plt{padding:4px 10px;border-radius:7px;font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:700}
 
 /* session bar */
-.sb{position:fixed;left:0;right:0;bottom:calc(54px + var(--safe));z-index:55;
+.sb{position:absolute;left:0;right:0;bottom:calc(54px + var(--safe));z-index:55;
   background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(18px);
   border-top:1px solid var(--rule);padding:11px 20px;display:none}
 .sb.on{display:block}
@@ -360,7 +360,7 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 .sb-m b{color:var(--ink);font-weight:650}
 
 /* rest timer */
-.rest{position:fixed;left:50%;transform:translateX(-50%) translateY(18px);
+.rest{position:absolute;left:50%;transform:translateX(-50%) translateY(18px);
   bottom:calc(124px + var(--safe));z-index:200;background:var(--ink);color:var(--bg);
   border-radius:999px;padding:7px 9px 7px 7px;display:flex;align-items:center;gap:12px;
   opacity:0;pointer-events:none;transition:all .32s var(--ease);
@@ -2968,6 +2968,23 @@ async function ingest(text){
 }
 
 // ═══ BOOT ═══
+// iOS 26 home-screen apps report a viewport shorter than the screen, so a
+// full-screen fixed container stops short and leaves a black band under the
+// nav. Size the shell to the physical screen instead. Bars, sheets and
+// toasts are absolute inside body so they follow it.
+function fitShell(){
+  const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  let h=window.innerHeight;
+  if(sa&&/iP(hone|od|ad)/.test(navigator.userAgent)){
+    const sh=Math.max(screen.height,screen.width)>h&&innerWidth<innerHeight?Math.max(screen.height,screen.width):h;
+    h=Math.max(h,sh);
+  }
+  document.documentElement.style.setProperty('--appH',h+'px');
+}
+fitShell();
+['resize','orientationchange','pageshow'].forEach(e=>window.addEventListener(e,fitShell));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fitShell()});
+document.addEventListener('focusout',()=>setTimeout(fitShell,300));
 // Hide the bottom bars while a text field has focus, restore once it's gone.
 // The delay stops a flicker when focus jumps straight from Kg to Reps.
 (function kbWatch(){

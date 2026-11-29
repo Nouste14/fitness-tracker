@@ -2,7 +2,7 @@
 // Network-first for the app shell so a new upload lands immediately —
 // the old cache-first version meant a stale index.html could be served
 // forever unless this file's version string was bumped by hand.
-const VERSION = 'nourfit-20261129-1';
+const VERSION = 'nourfit-20261129-2';
 const SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
