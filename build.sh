@@ -4,5 +4,5 @@
 set -e
 
 TIMESTAMP=$(date +%s)
-sed -i "s/const CACHE = 'nour-fitness-[^']*'/const CACHE = 'nour-fitness-$TIMESTAMP'/" sw.js
-echo "✅ SW cache version → nour-fitness-$TIMESTAMP"
+sed -i "s/const VERSION = 'nourfit-[^']*'/const VERSION = 'nourfit-$TIMESTAMP'/" sw.js
+echo "SW cache version -> nourfit-$TIMESTAMP"
