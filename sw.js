@@ -2,7 +2,7 @@
 // Network-first for the app shell so a new upload lands immediately —
 // the old cache-first version meant a stale index.html could be served
 // forever unless this file's version string was bumped by hand.
-const VERSION = 'nourfit-20261129-2';
+const VERSION = 'nourfit-20261129-3';
 const SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
@@ -28,7 +28,9 @@ self.addEventListener('fetch', e => {
   if (isDoc) {
     // always try the network first, fall back to cache when offline
     e.respondWith(
-      fetch(req)
+      // no-store: skip the HTTP cache too. GitHub Pages serves max-age=600,
+      // so a plain fetch could hand back the old page for 10 minutes.
+      fetch(req, { cache: 'no-store' })
         .then(res => {
           const copy = res.clone();
           caches.open(VERSION).then(c => c.put(req, copy));
