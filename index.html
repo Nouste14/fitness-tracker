@@ -709,11 +709,31 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 .fu-tm{width:40px;flex:none;font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
 .fd-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:8px}
 .fd-b{display:flex;flex-direction:column;align-items:center;gap:4px}
-.fd-bar{position:relative;width:100%;max-width:26px;height:84px;border-radius:7px;background:var(--lift2);overflow:hidden}
+.fd-bar{position:relative;width:100%;max-width:26px;height:64px;border-radius:7px;background:var(--lift2);overflow:hidden}
 .fd-bar i{position:absolute;left:0;right:0;bottom:0;border-radius:7px}
 .fd-bar em{position:absolute;left:0;right:0;height:2px;background:var(--ink2);opacity:.5}
 .fd-b span{font-size:10.5px;color:var(--ink2);font-weight:600}
 .fd-d{color:var(--ink3)!important}.fd-d.now{color:var(--hot)!important}
+.fd-b{border:none;background:none;padding:4px 0;font:inherit;cursor:pointer;border-radius:10px}
+.fd-b.sel{background:var(--lift2)}
+.fd-day{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin:-8px 0 8px;text-align:center}
+.fd-day>button{height:40px;border:none;background:none;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;border-radius:12px}
+.fd-day>button:disabled{opacity:.2;cursor:default}
+.fd-day b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;letter-spacing:.2px}
+.fd-today{border:none;background:none;color:var(--hot);font:inherit;font-size:12px;font-weight:650;padding:0;cursor:pointer;display:block;margin:0 auto}
+.fd-list .fd-nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--ink)}
+.fd-list .fu-n{flex:none}
+.fd-empty{margin:6px 0 14px!important;color:var(--ink3)}
+.sh-day{font-family:inherit;font-size:13px;color:var(--hot);font-weight:650;margin-left:6px}
+.fs-q{width:100%;margin-top:18px;min-height:42px}
+.pkl{margin-top:6px;display:block}
+.pkl .pk-r{min-width:0}
+.pk-r{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--rule)}
+.pk-add{flex:1;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 0;border:none;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pk-t{display:block;width:100%;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-n{font-size:12px;color:var(--ink2)}
+.pk-x{border:none;background:none;color:var(--ink3);font-size:18px;padding:6px;cursor:pointer}
+.pk-plus{width:28px;height:28px;flex:none;border-radius:50%;background:var(--lift2);color:var(--hot);display:grid;place-items:center;font-weight:700;font-size:18px;border:none;padding:0;cursor:pointer}
 .cam{position:relative;margin:14px 0 10px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
 .cam-box{position:absolute;left:10%;right:10%;top:25%;bottom:25%;border:2px solid var(--hot);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
@@ -875,7 +895,7 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 //    empty (new device / cleared data), never overwrites live data.
 const SEED_GZ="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";
 
-const BUILD='21 Dec · v5.1';
+const BUILD='22 Dec · v5.2';
 const K={s:'nf4_sessions',b:'nf4_body',c:'nf4_creatine',eq:'nf4_equip',
          draft:'nf4_draft',theme:'nf4_theme',rest:'nf4_rest',fuel:'nf4_fuel',prof:'nf4_profile',foods:'nf4_foods'};
 const LEGACY={s:'nf3_sessions',b:'nf3_stats',c:'nf3_creatine',eq:'nf3_equipment',tt:'nf3_tt5k'};
@@ -2448,7 +2468,7 @@ function go(p){
   if(p==='hist')renderHist();
   if(p==='stats')renderStats();
   if(p==='plan')renderPlan();
-  if(p==='food')renderFoodPage();
+  if(p==='food'){foodDay=null;renderFoodPage()}
   document.querySelectorAll('.seg2 button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
 }
 function openSheet(html){
@@ -2638,22 +2658,25 @@ function weightTrend(days){
   const sl=pts.reduce((a,p)=>a+(p.x-mx)*(p.y-my),0)/pts.reduce((a,p)=>a+(p.x-mx)**2,0);
   return {wk:+(sl*7).toFixed(2),n};
 }
+// The day food goes to: the day shown on the Food page, else today.
+let foodDay=null;
+const logDay=()=>curPage==='food'&&foodDay&&foodDay<today()?foodDay:today();
 function addFood(k,p,t){
   k=Math.round(+k||0);p=Math.round(+p||0);
   if(!k&&!p){toast('Enter calories or protein');return}
-  const d=today();(fuel[d]=fuel[d]||{}).it=(fuel[d].it||[]);
-  fuel[d].it.push({k,p,t:t||'Food',at:Date.now()});saveFuel();buzz(8);
+  const d=logDay(),past=d!==today();(fuel[d]=fuel[d]||{}).it=(fuel[d].it||[]);
+  fuel[d].it.push({k,p,t:t||'Food',at:past?new Date(d+'T13:00:00').getTime():Date.now()});saveFuel();buzz(8);
   const e=eaten(d),ft=fuelTargets(d);
-  toast(`${e.k} / ${ft.kcal} kcal · ${e.p} / ${ft.prot} g protein`);
+  toast(`${past?fmtFD(d)+': ':''}${e.k} / ${ft.kcal} kcal · ${e.p} / ${ft.prot} g protein`);
   renderFuel();renderCoach();if(curPage==='food')renderFoodPage();
 }
 function addFoodForm(){
   addFood(document.getElementById('fu-k')?.value,document.getElementById('fu-p')?.value,'Meal');
 }
 function delFood(i){
-  const d=today(),it=fuel[d]?.it;if(!it||!it[i])return;
+  const d=logDay(),it=fuel[d]?.it;if(!it||!it[i])return;
   const x=it.splice(i,1)[0];saveFuel();renderFuel();renderCoach();if(curPage==='food')renderFoodPage();
-  toast('Removed',()=>{it.splice(i,0,x);saveFuel();renderFuel();renderCoach()});
+  toast('Removed',()=>{it.splice(i,0,x);saveFuel();renderFuel();renderCoach();if(curPage==='food')renderFoodPage()});
 }
 function saveBurn(){
   const v=parseInt(document.getElementById('fu-burn')?.value,10);
@@ -2702,17 +2725,15 @@ function fuelSheet(kind){
   const d=today(),ft=fuelTargets(d),e=eaten(d),pf=P(),it=(fuel[d]&&fuel[d].it)||[];
   const yb=fuel[yday()]?.burn,tr=weightTrend(),bw=latestBW();
   let h='';
-  if(kind==='food')h=`<div class="sheet-h">Add food</div>
-    <div class="sheet-p">${e.k} of ${ft.kcal} kcal &middot; ${e.p} of ${ft.prot} g protein today</div>
-    <div class="chips wrapc" style="margin-top:16px">${FOODS.map(f=>
-      `<button class="chip" onclick="addFood(${f.k},${f.p},'${attr(f.t)}')">${esc(f.t)} <small>${f.k}</small></button>`).join('')}</div>
+  if(kind==='food'){const fd=logDay(),fe=eaten(fd),ff=fuelTargets(fd);
+    h=`<div class="sheet-h">Add food${fd!==d?` <small class="sh-day">${fmtFD(fd)}</small>`:''}</div>
+    <div class="sheet-p">${fe.k} of ${ff.kcal} kcal &middot; ${fe.p} of ${ff.prot} g protein</div>
     <div class="fu-in">
       <div class="fld" style="margin:0"><label>kcal</label><input class="in" type="number" inputmode="numeric" id="fu-k" placeholder="650"/></div>
       <div class="fld" style="margin:0"><label>Protein g</label><input class="in" type="number" inputmode="numeric" id="fu-p" placeholder="40"/></div>
       <button class="b b-hot b-s" style="min-height:44px" onclick="addFoodForm()">Add</button></div>
-    ${it.length?`<div class="sec-h" style="margin-top:22px"><span>Today</span><span>${it.length} item${it.length>1?'s':''}</span></div>
-      <div class="fu-items">${it.map((x,i)=>`<div class="fu-it"><span>${esc(x.t)}</span><span class="fu-n">${x.k} kcal &middot; ${x.p} g</span>
-      <button onclick="delFood(${i})" aria-label="Remove">&times;</button></div>`).join('')}</div>`:''}`;
+    <input class="in fs-q" id="fs-q" type="search" placeholder="Search saved foods" oninput="drawPick(this.value)" autocomplete="off"/>
+    <div id="fs-list" class="pkl"></div>`;}
   if(kind==='burn')h=`<div class="sheet-h">Fitbit burn</div>
     <div class="sheet-p">Open Fitbit, go to yesterday and copy the total calories burned. Your target is your 7-day average burn plus ${pf.surplus}.</div>
     <div class="fu-in" style="grid-template-columns:1fr 1fr">
@@ -2727,7 +2748,7 @@ function fuelSheet(kind){
     <button class="b b-hot b-wide" style="margin-top:14px" onclick="quickWeigh()">Save</button>
     <div class="sheet-p" style="margin-top:12px">${tr?`Trend: <b style="color:${tr.wk<0.1?'var(--hot)':tr.wk>0.6?'var(--warn)':'var(--go)'}">${tr.wk>0?'+':''}${tr.wk} kg/week</b> &middot; goal +${pf.goalRate}`
       :'The trend shows up after about 10 days of weigh-ins.'}</div>`;
-  openSheet(h);fuelOpen=kind;
+  openSheet(h);fuelOpen=kind;if(kind==='food')drawPick('');
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -2956,8 +2977,8 @@ function rememberFood(f){
   myFoods=myFoods.slice(0,60);saveMyFoods();
 }
 function forgetFood(i){
-  const x=myFoods.splice(i,1)[0];saveMyFoods();renderFoodPage();
-  toast('Removed from My foods',()=>{myFoods.splice(i,0,x);saveMyFoods();renderFoodPage()});
+  const x=myFoods.splice(i,1)[0];saveMyFoods();renderFoodPage();drawPick(document.getElementById('fs-q')?.value);
+  toast('Removed from saved foods',()=>{myFoods.splice(i,0,x);saveMyFoods();renderFoodPage();drawPick(document.getElementById('fs-q')?.value)});
 }
 function recentFoods(){
   const cut=dayOff(-30),by={};
@@ -2969,49 +2990,71 @@ function recentFoods(){
   return Object.values(by).filter(x=>!mine.has(x.t)).sort((a,b)=>b.n-a.n||b.at-a.at).slice(0,12);
 }
 function addFoodHere(k,p,t){addFood(k,p,t);if(curPage==='food')renderFoodPage()}
+const fmtFD=d=>d===today()?'Today':d===yday()?'Yesterday':new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+function foodGo(n){
+  const cur=foodDay||today(),t=new Date(cur+'T12:00:00');t.setDate(t.getDate()+n);
+  const nd=iso(t);if(nd>today())return;foodDay=nd===today()?null:nd;buzz(4);renderFoodPage();
+}
+// One searchable list in the Add sheet: your saved foods, then recent, then common picks.
+function pickList(){
+  const seen=new Set(),out=[];
+  const add=(f,src,i)=>{const key=f.t.toLowerCase();if(seen.has(key))return;seen.add(key);out.push({...f,src,i})};
+  myFoods.forEach((f,i)=>add(f,'mine',i));recentFoods().forEach(f=>add(f,'recent'));FOODS.forEach(f=>add(f,'common'));
+  return out;
+}
+function drawPick(q){
+  const el=document.getElementById('fs-list');if(!el)return;
+  q=(q||'').trim().toLowerCase();
+  const all=pickList(),rows=q?all.filter(f=>f.t.toLowerCase().includes(q)):all;
+  el.innerHTML=rows.length?rows.slice(0,q?40:24).map(f=>`<div class="pk-r">
+      <button class="pk-add" onclick="addFood(${f.k},${f.p},'${attr(f.t)}')"><span class="pk-t">${esc(f.t)}</span>
+        <span class="pk-n">${f.k} kcal &middot; ${f.p} g${f.src==='mine'&&f.s?` &middot; ${esc(f.s)}`:''}</span></button>
+      ${f.src==='mine'?`<button class="pk-x" onclick="forgetFood(${f.i})" aria-label="Forget">&times;</button>`:''}
+      <button class="pk-plus" onclick="addFood(${f.k},${f.p},'${attr(f.t)}')" aria-label="Add">+</button></div>`).join('')
+    :`<p class="sheet-p" style="margin:14px 0 0">Nothing saved matches. Type the numbers above.</p>`;
+}
 function renderFoodPage(){
   const el=document.getElementById('f-body');if(!el)return;
-  const d=today(),ft=fuelTargets(d),e=eaten(d),it=(fuel[d]&&fuel[d].it)||[];
-  const inClaude=!!(window.claude&&window.claude.use),yb=fuel[yday()]?.burn;
+  if(foodDay&&foodDay>=today())foodDay=null;
+  const d=foodDay||today(),isT=d===today(),ft=fuelTargets(d),e=eaten(d),it=(fuel[d]&&fuel[d].it)||[];
+  const inClaude=!!(window.claude&&window.claude.use),pb=fuel[dayOffFrom(d,-1)]?.burn;
   const left=ft.kcal-e.k,pr=Math.min(1,e.p/ft.prot);
-  const chip=(f,fn)=>`<button class="chip" onclick="${fn}">${esc(f.t)} <small>${f.k}</small></button>`;
-  const rec=recentFoods();
   const days=[...Array(7)].map((_,i)=>dayOff(i-6));
   const mx=Math.max(ft.kcal*1.2,...days.map(x=>eaten(x).k));
   el.innerHTML=`
+    <div class="fd-day">
+      <button onclick="foodGo(-1)" aria-label="Previous day">&lsaquo;</button>
+      <div><b>${fmtFD(d)}</b>${isT?'':`<button class="fd-today" onclick="foodDay=null;renderFoodPage()">Back to today</button>`}</div>
+      <button onclick="foodGo(1)" aria-label="Next day" ${isT?'disabled':''}>&rsaquo;</button>
+    </div>
     <div class="fd-top">
       ${dial(e.k,ft.kcal,`<b>${Math.abs(left)}</b><i>${left>=0?'kcal left':'kcal over'}</i>`,`${e.k} of ${ft.kcal} kcal`,'var(--hot)')}
       <div class="fd-side">
         <div class="fd-m"><span>Protein</span><b>${e.p}<small> / ${ft.prot} g</small></b>
           <div class="meter"><i style="width:${pr*100}%;background:${pr>=1?'var(--go)':'var(--cool)'}"></i></div></div>
-        <div class="fd-m"><span>Fitbit yesterday</span><b>${yb?yb+'<small> kcal</small>':'<small>not entered</small>'}</b></div>
-        <button class="fd-link" onclick="fuelSheet('burn')">${yb?'Change':'Enter'} burn &rsaquo;</button>
+        <div class="fd-m"><span>Fitbit, day before</span><b>${pb?pb+'<small> kcal</small>':'<small>not entered</small>'}</b></div>
+        ${isT?`<button class="fd-link" onclick="fuelSheet('burn')">${pb?'Change':'Enter'} burn &rsaquo;</button>`:''}
       </div>
     </div>
     <div class="fd-acts">
       ${inClaude?`<button class="fd-a hot" onclick="snapOpen()">${svgI('snap')}<b>Snap meal</b><span>Photo of a plate</span></button>
       <button class="fd-a" onclick="scanStart()">${svgI('scan')}<b>Scan pack</b><span>Barcode or label</span></button>`:''}
-      <button class="fd-a" onclick="fuelSheet('food')">${svgI('food')}<b>Quick add</b><span>Type it in</span></button>
+      <button class="fd-a" onclick="fuelSheet('food')">${svgI('food')}<b>Add</b><span>Saved or typed</span></button>
     </div>
     ${inClaude?`<input type="file" id="snap-in" accept="image/*" capture="environment" style="display:none" onchange="snapFood(this)"/>
       <input type="file" id="scan-in" accept="image/*" capture="environment" style="display:none" onchange="scanPack(this)"/>`:''}
-    ${myFoods.length?`<div class="sec-h"><span>My foods</span><span>tap to add</span></div>
-      <div class="chips">${myFoods.map((f,i)=>chip(f,`addFoodHere(${f.k},${f.p},'${attr(f.t)}')`)).join('')}</div>`:''}
-    ${rec.length?`<div class="sec-h"><span>Recent</span></div>
-      <div class="chips">${rec.map(f=>chip(f,`addFoodHere(${f.k},${f.p},'${attr(f.t)}')`)).join('')}</div>`:''}
-    <div class="sec-h"><span>Quick picks</span></div>
-    <div class="chips">${FOODS.map(f=>chip(f,`addFoodHere(${f.k},${f.p},'${attr(f.t)}')`)).join('')}</div>
-    <div class="sec-h" style="margin-top:6px"><span>Today</span><span>${it.length?`${e.k} kcal &middot; ${e.p} g`:'nothing yet'}</span></div>
-    ${it.length?`<div class="fu-items">${it.map((x,i)=>`<div class="fu-it"><span class="fu-tm">${x.at?new Date(x.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''}</span>
-      <span>${esc(x.t)}</span><span class="fu-n">${x.k} &middot; ${x.p} g</span>
-      <button onclick="delFood(${i});renderFoodPage()" aria-label="Remove">&times;</button></div>`).join('')}</div>`
-      :`<p class="sheet-p" style="margin:0">${inClaude?'Snap your first meal or scan a snack.':'Add your first meal.'}</p>`}
-    <div class="sec-h" style="margin-top:6px"><span>Last 7 days</span><span>target ${ft.kcal}</span></div>
+    <div class="sec-h"><span>${isT?'Eaten today':'Eaten'}</span><span>${it.length?`${e.k} kcal &middot; ${e.p} g`:''}</span></div>
+    ${it.length?`<div class="fu-items fd-list">${it.map((x,i)=>`<div class="fu-it">${isT?`<span class="fu-tm">${x.at?new Date(x.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''}</span>`:''}
+      <span class="fd-nm">${esc(x.t)}</span><span class="fu-n">${x.k} &middot; ${x.p} g</span>
+      <button onclick="delFood(${i})" aria-label="Remove">&times;</button></div>`).join('')}</div>`
+      :`<p class="sheet-p fd-empty">${isT?(inClaude?'Nothing yet. Snap a meal or scan a snack.':'Nothing yet.'):'Nothing logged this day. Add it now and it goes to '+fmtFD(d)+'.'}</p>`}
+    <div class="sec-h" style="margin-top:6px"><span>Last 7 days</span><span>tap a day</span></div>
     <div class="fd-wk">${days.map(x=>{const v=eaten(x),h=v.k/mx*100,hit=v.k>=fuelTargets(x).kcal*.95;
-      return `<div class="fd-b"><div class="fd-bar"><i style="height:${h}%;background:${!v.n?'transparent':hit?'var(--go)':'var(--hot)'}"></i>
-        <em style="bottom:${ft.kcal/mx*100}%"></em></div><span>${v.n?(v.k>999?(v.k/1000).toFixed(1)+'k':v.k):'–'}</span>
-        <span class="fd-d${x===d?' now':''}">${DNAME[new Date(x+'T12:00:00').getDay()].slice(0,1)}</span></div>`}).join('')}</div>`;
+      return `<button class="fd-b${x===d?' sel':''}" onclick="foodDay=${x===today()?'null':`'${x}'`};renderFoodPage()"><div class="fd-bar"><i style="height:${h}%;background:${!v.n?'transparent':hit?'var(--go)':'var(--hot)'}"></i>
+        <em style="bottom:${fuelTargets(x).kcal/mx*100}%"></em></div><span>${v.n?(v.k>999?(v.k/1000).toFixed(1)+'k':v.k):'–'}</span>
+        <span class="fd-d${x===d?' now':''}">${DNAME[new Date(x+'T12:00:00').getDay()].slice(0,1)}</span></button>`}).join('')}</div>`;
 }
+function dayOffFrom(d,n){const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+n);return iso(t)}
 
 // ── scan a pack: barcode and/or nutrition label, read by Claude ──
 let scanRes=null,scanQty=1,scanSrc=null;
