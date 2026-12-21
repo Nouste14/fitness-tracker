@@ -18,9 +18,17 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS). `sw.js` is 
 
 ## Exercise library
 - `LIB` maps each exercise to `[group, pattern, eq, aliases]`. The swap picker ranks by same equipment, then same pattern, then `RELATED` patterns, then usage.
-- Leave `eq` blank for names that already have history. A non-blank value changes `getEq`, and with it historical volume and e1RM. `guessEq` checks barbell before the generic `press` rule.
+- `getEq` order: `equipCfg` → `EQ_DEF` → `PROG` eq → `LIB` / custom eq → `guessEq`.
+- Leave `eq` blank for names that already have history. A non-blank value changes `getEq`, and with it historical volume and e1RM. `freezeHistoryEq()` (one-time, `nf4_eqfreeze`) pins the old guess into `equipCfg` for logged names whose LIB eq differs. `guessEq` checks barbell before the generic `press` rule.
+- `FAMILY` groups machine variants of one movement (cable / pin stack / plate-loaded / DB...). Each variant is its own exercise name with its own history; the logger card shows them as chips (`varRow`) and switching goes through `doSwap`, so logged sets are split or relabelled, never lost. Same-family swaps keep the rep target.
 - Custom exercises live in `nf4_custom` (`customEx`) and travel in backups as `x`.
 
+## Program, fuel, coach
+- The half-marathon block is gone. Old run sessions (`rune`/`runq`/`runl`/`tt5`, `s.run`) stay in storage and history, read-only (`OLD_RUNS`).
+- 5 lift days: `WEEKMAP` Mon/Tue/Wed/Fri/Sat, rotation `CYCLE` push → pull → legs → upper → lower, driven by what was last logged.
+- Fuel lives in `nf4_fuel` (`fuel[date]={burn, it:[{k,p,t,at}]}`), targets in `nf4_profile` (`prof`, defaults `PROF_DEF`). Calorie target = 7-day average Fitbit burn + surplus; protein = bodyweight × g/kg. Fitbit burn is typed in: the Fitbit Web API was shut off on 2 Nov 2026 and the Google Health API needs a Google Cloud project with restricted scopes.
+- `coachItems()` builds the Today coach card; `checkinText()` is the weekly summary the user pastes into the Claude chat.
+
 ## Data compatibility
-- Storage keys are `nf4_*`. The backup format is v4 (`{app,v:4,fmt:'gz',d}`), and the payload adds `x` (custom exercises). Old backups still import.
+- Storage keys are `nf4_*`. The backup format is v4 (`{app,v:4,fmt:'gz',d}`), and the payload adds `x` (custom exercises), `f` (fuel) and `pf` (profile). Old backups still import.
 - Before shipping, check that historical `sessionVol` and `bestE1` are unchanged against a real backup.
