@@ -687,6 +687,36 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 .st-r.done .nf{background:color-mix(in srgb,var(--go) 18%,var(--lift2))}
 .nf{background:var(--lift2)}
 .vars{margin:12px 0 2px;padding:0}
+/* food page */
+.fd-top{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center}
+.fd-top .dl-r{max-width:132px}
+.fd-top .dl-v b{font-size:34px}
+.fd-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.fd-m span{display:block;font-size:11.5px;color:var(--ink3);font-weight:650}
+.fd-m b{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;line-height:1.05}
+.fd-m b small{font-family:inherit;font-size:14px;color:var(--ink2);font-weight:600}
+.fd-m .meter{margin-top:6px}
+.fd-link{align-self:flex-start;border:none;background:none;color:var(--hot);font:inherit;font-size:13px;font-weight:650;padding:0;cursor:pointer}
+.fd-acts{display:flex;gap:8px;margin:22px 0 24px}
+.fd-a{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 12px;border:none;border-radius:18px;background:var(--lift2);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.fd-a svg{width:24px;height:24px;margin-bottom:6px}
+.fd-a b{font-size:14.5px;font-weight:700}
+.fd-a span{font-size:11px;color:var(--ink2)}
+.fd-a.hot{background:var(--hot);color:var(--on-hot)}.fd-a.hot span{color:inherit;opacity:.7}
+#p-food .chips{margin:0 -18px 18px;padding:0 18px 2px}
+.fu-it .fu-tm{flex:none!important;font-weight:500!important}
+.fu-it .fu-tm+span{flex:1;font-weight:600}
+.fu-tm{width:40px;flex:none;font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.fd-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:8px}
+.fd-b{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fd-bar{position:relative;width:100%;max-width:26px;height:84px;border-radius:7px;background:var(--lift2);overflow:hidden}
+.fd-bar i{position:absolute;left:0;right:0;bottom:0;border-radius:7px}
+.fd-bar em{position:absolute;left:0;right:0;height:2px;background:var(--ink2);opacity:.5}
+.fd-b span{font-size:10.5px;color:var(--ink2);font-weight:600}
+.fd-d{color:var(--ink3)!important}.fd-d.now{color:var(--hot)!important}
+.seg2{display:flex;gap:4px;padding:4px;background:var(--lift2);border-radius:999px;margin:6px 0 18px}
+.seg2 button{flex:1;min-height:36px;border:none;border-radius:999px;background:none;color:var(--ink2);font:inherit;font-size:13.5px;font-weight:650;cursor:pointer}
+.seg2 button.on{background:var(--ink);color:var(--bg)}
 
 /* plan menu */
 .mlist{margin-top:22px;border-top:1px solid var(--rule)}
@@ -769,7 +799,10 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
     </div>
   </section>
 
+  <section class="pg" id="p-food"><div id="f-body"></div></section>
+
   <section class="pg" id="p-hist">
+    <div class="seg2"><button data-p="hist" onclick="go('hist')">History</button><button data-p="stats" onclick="go('stats')">Stats</button></div>
     <div class="seg" id="h-seg">
       <button class="on" onclick="setHFilter('all',this)">All</button>
       <button onclick="setHFilter('lift',this)">Lifts</button>
@@ -778,6 +811,7 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
   </section>
 
   <section class="pg" id="p-stats">
+    <div class="seg2"><button data-p="hist" onclick="go('hist')">History</button><button data-p="stats" onclick="go('stats')">Stats</button></div>
     <div class="seg" id="s-seg">
       <button class="on" onclick="setSTab('str',this)">Strength</button>
       <button onclick="setSTab('vol',this)">Volume</button>
@@ -813,10 +847,10 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
     <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.2L12 3.5l9 6.7V20a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg>Today</button>
   <button class="nv" id="tb-log" onclick="go('log')">
     <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M7 6v12M17 6v12M3 10h4M17 10h4M3 14h4M17 14h4M7 12h10"/></svg>Log</button>
+  <button class="nv" id="tb-food" onclick="go('food')">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 002 2v8M11 3v8a2 2 0 01-2 2M7 3v5M17 21V3c-2 1-3 4-3 8h3"/></svg>Food</button>
   <button class="nv" id="tb-hist" onclick="go('hist')">
-    <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>History</button>
-  <button class="nv" id="tb-stats" onclick="go('stats')">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18V8"/></svg>Stats</button>
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18V8"/></svg>Progress</button>
   <button class="nv" id="tb-plan" onclick="go('plan')">
     <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Plan</button>
 </div></nav>
@@ -836,9 +870,9 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 //    empty (new device / cleared data), never overwrites live data.
 const SEED_GZ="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";
 
-const BUILD='21 Dec · v4.1';
+const BUILD='21 Dec · v5';
 const K={s:'nf4_sessions',b:'nf4_body',c:'nf4_creatine',eq:'nf4_equip',
-         draft:'nf4_draft',theme:'nf4_theme',rest:'nf4_rest',fuel:'nf4_fuel',prof:'nf4_profile'};
+         draft:'nf4_draft',theme:'nf4_theme',rest:'nf4_rest',fuel:'nf4_fuel',prof:'nf4_profile',foods:'nf4_foods'};
 const LEGACY={s:'nf3_sessions',b:'nf3_stats',c:'nf3_creatine',eq:'nf3_equipment',tt:'nf3_tt5k'};
 
 // ── storage ──
@@ -946,7 +980,7 @@ async function gzip(str){
 
 // ── boot the data layer: live storage > legacy keys > embedded seed ──
 async function loadData(){
-  fuel=ld(K.fuel)||{}; prof=ld(K.prof)||{};
+  fuel=ld(K.fuel)||{}; prof=ld(K.prof)||{}; myFoods=ld(K.foods)||[];
   let s=ld(K.s);
   if(s&&s.length){
     sessions=s; body=ld(K.b)||[]; creatine=ld(K.c)||[];
@@ -977,7 +1011,7 @@ async function loadData(){
   }
   return 'empty';
 }
-function persistAll(){sv(K.s,sessions);sv(K.b,body);sv(K.c,creatine);sv(K.eq,equipCfg);sv(K.fuel,fuel);sv(K.prof,prof)}
+function persistAll(){sv(K.s,sessions);sv(K.b,body);sv(K.c,creatine);sv(K.eq,equipCfg);sv(K.fuel,fuel);sv(K.prof,prof);sv(K.foods,myFoods)}
 const saveSessions=()=>sv(K.s,sessions);
 
 // ═══ HELPERS ═══
@@ -2402,13 +2436,15 @@ function go(p){
   document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));
   document.querySelectorAll('.nv').forEach(e=>e.classList.remove('on'));
   document.getElementById('p-'+p).classList.add('on');
-  document.getElementById('tb-'+p).classList.add('on');
+  document.getElementById('tb-'+(p==='stats'?'hist':p)).classList.add('on');
   curPage=p;scrollTopApp();
   if(p==='today')renderToday();
   if(p==='log')renderLog();
   if(p==='hist')renderHist();
   if(p==='stats')renderStats();
   if(p==='plan')renderPlan();
+  if(p==='food')renderFoodPage();
+  document.querySelectorAll('.seg2 button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
 }
 function openSheet(html){
   fuelOpen=null;
@@ -2479,7 +2515,8 @@ const ICO={
   burn:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 01-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.6 2.5 3-1-3 0-6 0-8z"/>',
   weigh:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M8 11.5a4 4 0 018 0"/><path d="M12 11.5l1.8-2.2"/>',
   pill:'<path d="M10.6 4.6a4.9 4.9 0 017 7l-6.2 6.2a4.9 4.9 0 01-7-7z"/><path d="M7.5 7.7l7 7"/>',
-  chev:'<path d="M9 6l6 6-6 6"/>'};
+  chev:'<path d="M9 6l6 6-6 6"/>',
+  scan:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M8 9v6M11 9v6M14 9v6M17 9v6"/>'};
 const svgI=(k,c='')=>`<svg viewBox="0 0 24 24" class="${c}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
 function dial(v,t,top,unit,col){
   const r=t?Math.min(1,v/t):0,C=2*Math.PI*42,done=r>=1;
@@ -2603,14 +2640,14 @@ function addFood(k,p,t){
   fuel[d].it.push({k,p,t:t||'Food',at:Date.now()});saveFuel();buzz(8);
   const e=eaten(d),ft=fuelTargets(d);
   toast(`${e.k} / ${ft.kcal} kcal · ${e.p} / ${ft.prot} g protein`);
-  renderFuel();renderCoach();
+  renderFuel();renderCoach();if(curPage==='food')renderFoodPage();
 }
 function addFoodForm(){
   addFood(document.getElementById('fu-k')?.value,document.getElementById('fu-p')?.value,'Meal');
 }
 function delFood(i){
   const d=today(),it=fuel[d]?.it;if(!it||!it[i])return;
-  const x=it.splice(i,1)[0];saveFuel();renderFuel();renderCoach();
+  const x=it.splice(i,1)[0];saveFuel();renderFuel();renderCoach();if(curPage==='food')renderFoodPage();
   toast('Removed',()=>{it.splice(i,0,x);saveFuel();renderFuel();renderCoach()});
 }
 function saveBurn(){
@@ -2639,14 +2676,14 @@ function renderFuel(){
   const lifts=sessions.filter(s=>typeKind(s.type)==='lift'&&s.date>=a&&s.date<=b).length;
   const cr=creatine.includes(d), inClaude=!!(window.claude&&window.claude.use);
   const qa=(k,l,fn,on)=>`<button class="qa${on?' on':''}" onclick="${fn}"><span class="qa-i">${svgI(k)}</span><span class="qa-l">${l}</span></button>`;
-  el.innerHTML=`<div class="dials">
+  el.innerHTML=`<div class="dials" onclick="if(!event.target.closest('.dl:last-child'))go('food')">
       ${dial(e.k,ft.kcal,`<b>${Math.max(0,ft.kcal-e.k)}</b><i>kcal left</i>`,`${e.k} / ${ft.kcal}`,'var(--hot)')}
       ${dial(e.p,ft.prot,`<b>${Math.max(0,ft.prot-e.p)}</b><i>g protein</i>`,`${e.p} / ${ft.prot} g`,'var(--cool)')}
       ${dial(lifts,WK_LIFTS,`<b>${lifts}</b><i>of ${WK_LIFTS} lifts</i>`,'this week','var(--deep)')}
     </div>
     <div class="qas">
       ${inClaude?qa('snap','Snap food','snapOpen()',false):''}
-      ${qa('food','Add food',"fuelSheet('food')")}
+      ${qa('food','Food log',"go('food')")}
       ${qa('burn','Fitbit',"fuelSheet('burn')",!!fuel[yday()]?.burn)}
       ${qa('weigh','Weigh in',"fuelSheet('weigh')",body.some(x=>x.date===d))}
       ${qa('pill',cr?'Creatine ✓':'Creatine','logCreatine();renderFuel();renderCoach()',cr)}
@@ -2897,7 +2934,141 @@ function snapLog(){
   const r=snapRes;if(!r)return;
   const name=r.items.map(x=>x.name).slice(0,3).join(', ')||'Photo meal';
   closeSheet();addFood((+r.kcal||0)*snapMul,(+r.protein||0)*snapMul,'📷 '+name);
+  if(curPage==='food')renderFoodPage();
 }
+// ═══════════════════════════════════════════════════════════════
+//  FOOD PAGE — everything about eating in one place: photo a meal,
+//  scan a pack (barcode or label), one-tap repeats, today's list and
+//  the last 7 days against target.
+// ═══════════════════════════════════════════════════════════════
+let myFoods=[];
+function saveMyFoods(){sv(K.foods,myFoods)}
+function rememberFood(f){
+  const key=(f.code||'')+'|'+f.t.toLowerCase();
+  const i=myFoods.findIndex(x=>(x.code&&f.code&&x.code===f.code)||x.t.toLowerCase()===f.t.toLowerCase());
+  if(i>=0)myFoods[i]={...myFoods[i],...f,n:(myFoods[i].n||0)+1};
+  else myFoods.unshift({...f,n:1});
+  myFoods=myFoods.slice(0,60);saveMyFoods();
+}
+function forgetFood(i){
+  const x=myFoods.splice(i,1)[0];saveMyFoods();renderFoodPage();
+  toast('Removed from My foods',()=>{myFoods.splice(i,0,x);saveMyFoods();renderFoodPage()});
+}
+function recentFoods(){
+  const cut=dayOff(-30),by={};
+  Object.keys(fuel).filter(d=>d>=cut).forEach(d=>((fuel[d]||{}).it||[]).forEach(x=>{
+    if(!x.t||x.t==='Meal'||x.t==='Food'||/ ×[\d.]+$/.test(x.t))return;
+    const b=by[x.t]||(by[x.t]={t:x.t,k:x.k,p:x.p,n:0,at:0});b.n++;if((x.at||0)>b.at){b.at=x.at||0;b.k=x.k;b.p=x.p}
+  }));
+  const mine=new Set(myFoods.map(x=>x.t));
+  return Object.values(by).filter(x=>!mine.has(x.t)).sort((a,b)=>b.n-a.n||b.at-a.at).slice(0,12);
+}
+function addFoodHere(k,p,t){addFood(k,p,t);if(curPage==='food')renderFoodPage()}
+function renderFoodPage(){
+  const el=document.getElementById('f-body');if(!el)return;
+  const d=today(),ft=fuelTargets(d),e=eaten(d),it=(fuel[d]&&fuel[d].it)||[];
+  const inClaude=!!(window.claude&&window.claude.use),yb=fuel[yday()]?.burn;
+  const left=ft.kcal-e.k,pr=Math.min(1,e.p/ft.prot);
+  const chip=(f,fn)=>`<button class="chip" onclick="${fn}">${esc(f.t)} <small>${f.k}</small></button>`;
+  const rec=recentFoods();
+  const days=[...Array(7)].map((_,i)=>dayOff(i-6));
+  const mx=Math.max(ft.kcal*1.2,...days.map(x=>eaten(x).k));
+  el.innerHTML=`
+    <div class="fd-top">
+      ${dial(e.k,ft.kcal,`<b>${Math.abs(left)}</b><i>${left>=0?'kcal left':'kcal over'}</i>`,`${e.k} of ${ft.kcal} kcal`,'var(--hot)')}
+      <div class="fd-side">
+        <div class="fd-m"><span>Protein</span><b>${e.p}<small> / ${ft.prot} g</small></b>
+          <div class="meter"><i style="width:${pr*100}%;background:${pr>=1?'var(--go)':'var(--cool)'}"></i></div></div>
+        <div class="fd-m"><span>Fitbit yesterday</span><b>${yb?yb+'<small> kcal</small>':'<small>not entered</small>'}</b></div>
+        <button class="fd-link" onclick="fuelSheet('burn')">${yb?'Change':'Enter'} burn &rsaquo;</button>
+      </div>
+    </div>
+    <div class="fd-acts">
+      ${inClaude?`<button class="fd-a hot" onclick="snapOpen()">${svgI('snap')}<b>Snap meal</b><span>Photo of a plate</span></button>
+      <button class="fd-a" onclick="scanOpen()">${svgI('scan')}<b>Scan pack</b><span>Barcode or label</span></button>`:''}
+      <button class="fd-a" onclick="fuelSheet('food')">${svgI('food')}<b>Quick add</b><span>Type it in</span></button>
+    </div>
+    ${inClaude?`<input type="file" id="snap-in" accept="image/*" capture="environment" style="display:none" onchange="snapFood(this)"/>
+      <input type="file" id="scan-in" accept="image/*" capture="environment" style="display:none" onchange="scanPack(this)"/>`:''}
+    ${myFoods.length?`<div class="sec-h"><span>My foods</span><span>tap to add</span></div>
+      <div class="chips">${myFoods.map((f,i)=>chip(f,`addFoodHere(${f.k},${f.p},'${attr(f.t)}')`)).join('')}</div>`:''}
+    ${rec.length?`<div class="sec-h"><span>Recent</span></div>
+      <div class="chips">${rec.map(f=>chip(f,`addFoodHere(${f.k},${f.p},'${attr(f.t)}')`)).join('')}</div>`:''}
+    <div class="sec-h"><span>Quick picks</span></div>
+    <div class="chips">${FOODS.map(f=>chip(f,`addFoodHere(${f.k},${f.p},'${attr(f.t)}')`)).join('')}</div>
+    <div class="sec-h" style="margin-top:6px"><span>Today</span><span>${it.length?`${e.k} kcal &middot; ${e.p} g`:'nothing yet'}</span></div>
+    ${it.length?`<div class="fu-items">${it.map((x,i)=>`<div class="fu-it"><span class="fu-tm">${x.at?new Date(x.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''}</span>
+      <span>${esc(x.t)}</span><span class="fu-n">${x.k} &middot; ${x.p} g</span>
+      <button onclick="delFood(${i});renderFoodPage()" aria-label="Remove">&times;</button></div>`).join('')}</div>`
+      :`<p class="sheet-p" style="margin:0">${inClaude?'Snap your first meal or scan a snack.':'Add your first meal.'}</p>`}
+    <div class="sec-h" style="margin-top:6px"><span>Last 7 days</span><span>target ${ft.kcal}</span></div>
+    <div class="fd-wk">${days.map(x=>{const v=eaten(x),h=v.k/mx*100,hit=v.k>=fuelTargets(x).kcal*.95;
+      return `<div class="fd-b"><div class="fd-bar"><i style="height:${h}%;background:${!v.n?'transparent':hit?'var(--go)':'var(--hot)'}"></i>
+        <em style="bottom:${ft.kcal/mx*100}%"></em></div><span>${v.n?(v.k>999?(v.k/1000).toFixed(1)+'k':v.k):'–'}</span>
+        <span class="fd-d${x===d?' now':''}">${DNAME[new Date(x+'T12:00:00').getDay()].slice(0,1)}</span></div>`}).join('')}</div>`;
+}
+
+// ── scan a pack: barcode and/or nutrition label, read by Claude ──
+let scanRes=null,scanQty=1,scanSrc=null;
+function scanOpen(){const i=document.getElementById('scan-in');if(i)i.click()}
+const PACK_PROMPT=`This photo shows a packaged food or drink: its barcode, its nutrition label, or its front. It may be an Egyptian or international brand (Juhayna, Molto, Edita, Chipsy, Bake Rolz, Domty, Almarai, Nestle, Lipton...).
+Identify the product. If a nutrition table is visible, copy the numbers from it exactly. If not, use your knowledge of this product, or a close equivalent, and say so.
+If digits under a barcode are readable, copy them.
+Reply with JSON only, in this shape:
+{"product":"short name with brand and size","barcode":"digits or empty","serving":"e.g. 1 bar (40 g) or 1 bottle (330 ml)","kcal":0,"protein":0,"servings_per_pack":1,"source":"label|known|estimate","note":"one short sentence"}
+kcal and protein are for ONE serving. If the photo shows no food product, set product to empty.`;
+async function scanPack(inp){
+  const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+  const blob=await shrinkImg(f,1400).catch(()=>f);
+  scanSrc=URL.createObjectURL(blob);
+  // A barcode we've scanned before is answered instantly, without Claude.
+  let code='';
+  try{if('BarcodeDetector' in window){const bm=await createImageBitmap(blob);
+    const r=await new BarcodeDetector().detect(bm);code=(r[0]&&r[0].rawValue)||''}}catch(e){}
+  const known=code&&myFoods.find(x=>x.code===code);
+  if(known){scanRes={product:known.t,barcode:code,serving:known.s||'1 serving',kcal:known.k,protein:known.p,servings_per_pack:1,source:'saved'};scanQty=1;scanDraw();return}
+  const sample=await sampleApi();
+  if(!sample){toast('Scanning works in the Claude version of the app');return}
+  openSheet(`<div class="sheet-h">Reading the pack</div>
+    <img src="${scanSrc}" alt="" style="width:100%;max-height:240px;object-fit:cover;border-radius:16px;margin-top:14px"/>
+    <p class="sheet-p" id="scan-st" style="margin-top:14px">Claude is reading the barcode and label…</p>`);
+  try{
+    const r=await sample.json(PACK_PROMPT+(code?`\nThe barcode reads ${code}.`:''),{images:[blob],modelTier:'default'});
+    if(!r||!r.product)throw {code:'none'};
+    r.barcode=code||String(r.barcode||'').replace(/\D/g,'');
+    const mine=r.barcode&&myFoods.find(x=>x.code===r.barcode);
+    if(mine&&r.source!=='label'){r.kcal=mine.k;r.protein=mine.p;r.source='saved'}
+    scanRes=r;scanQty=1;scanDraw();
+  }catch(e){
+    const m=e&&e.code==='not_granted'?'Claude access was declined for this page.':e&&e.code==='rate_limited'?'Too many scans in a short time. Try again in a minute.'
+      :e&&e.code==='none'?'No food pack found. Photograph the barcode or the nutrition table, close up.':'Could not read that. Try again closer, in good light.';
+    const st=document.getElementById('scan-st');if(st)st.textContent=m;else toast(m);
+  }
+}
+function scanDraw(){
+  const r=scanRes,q=scanQty,k=Math.round((+r.kcal||0)*q),p=Math.round((+r.protein||0)*q);
+  const per=Math.max(1,+r.servings_per_pack||1);
+  const qs=[.5,1,1.5,2,3];if(per>1&&!qs.includes(per))qs.push(per);
+  const src={label:'From the nutrition label',known:'From what Claude knows about this product',estimate:'Estimated, check the label',saved:'From My foods'}[r.source]||'';
+  openSheet(`<div class="sheet-h">${esc(r.product)}</div>
+    <div class="sheet-p">${esc(r.serving||'1 serving')}: ${Math.round(+r.kcal||0)} kcal &middot; ${Math.round(+r.protein||0)} g protein${per>1?` &middot; ${per} per pack`:''}</div>
+    <div class="sheet-p" style="color:var(--ink3)">${src}${r.barcode?` &middot; ${esc(r.barcode)}`:''}</div>
+    ${r.note?`<div class="notice">${esc(r.note)}</div>`:''}
+    <div class="fld" style="margin-top:16px"><label>How many servings?</label>
+      <div class="chips" style="margin:0">${qs.sort((a,b)=>a-b).map(v=>`<button class="chip${v===q?' on':''}" onclick="scanQty=${v};scanDraw()">${v===per&&per>1?'Whole pack':v}</button>`).join('')}</div></div>
+    <div class="fu-in" style="grid-template-columns:1fr 1fr">
+      <div class="fld" style="margin:0"><label>kcal per serving</label><input class="in" type="number" inputmode="numeric" id="sc-k" value="${Math.round(+r.kcal||0)}" onchange="scanRes.kcal=+this.value;scanDraw()"/></div>
+      <div class="fld" style="margin:0"><label>Protein per serving</label><input class="in" type="number" inputmode="numeric" id="sc-p" value="${Math.round(+r.protein||0)}" onchange="scanRes.protein=+this.value;scanDraw()"/></div></div>
+    <button class="b b-hot b-wide" style="margin-top:16px" onclick="scanLog()">Log ${k} kcal &middot; ${p} g</button>
+    <div class="sheet-p" style="text-align:center;margin-top:10px">Saved to My foods, so next time it's one tap.</div>`);
+}
+function scanLog(){
+  const r=scanRes;if(!r)return;
+  rememberFood({t:r.product,k:Math.round(+r.kcal||0),p:Math.round(+r.protein||0),code:r.barcode||'',s:r.serving||''});
+  closeSheet();addFood((+r.kcal||0)*scanQty,(+r.protein||0)*scanQty,r.product+(scanQty!==1?` ×${scanQty}`:''));
+  if(curPage==='food')renderFoodPage();
+}
+
 
 // ═══ CREATINE ═══
 // 5g daily. Consistency is the whole mechanism — saturation takes ~4
@@ -3366,7 +3537,7 @@ function resetEq(){delete equipCfg[eqName];sv(K.eq,equipCfg);eqD=getEq(eqName);d
 
 // ═══ BACKUP ═══
 async function buildBackup(){
-  const payload={s:sessions.map(packSession),b:body,c:creatine,eq:equipCfg,x:customEx,f:fuel,pf:prof};
+  const payload={s:sessions.map(packSession),b:body,c:creatine,eq:equipCfg,x:customEx,f:fuel,pf:prof,mf:myFoods};
   const d=await gzip(JSON.stringify(payload));
   return JSON.stringify({app:'nourfit',v:4,fmt:'gz',savedAt:new Date().toISOString(),sessions:sessions.length,d});
 }
@@ -3417,6 +3588,7 @@ async function ingest(text){
   if(d.eq||d.equipment)equipCfg=Object.assign({},d.eq||d.equipment,equipCfg);
   if(d.f)Object.entries(d.f).forEach(([k,v])=>{if(!fuel[k])fuel[k]=v});
   if(d.pf)prof=Object.assign({},d.pf,prof);
+  if(Array.isArray(d.mf)){const have=new Set(myFoods.map(x=>x.t));myFoods=[...myFoods,...d.mf.filter(x=>x&&x.t&&!have.has(x.t))]}
   if(d.x){customEx=Object.assign({},d.x,customEx);sv(K_CUSTOM,customEx)}
   persistAll();
   toast(`Restored ${fresh.length} sessions`);
