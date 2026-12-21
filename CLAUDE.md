@@ -25,7 +25,7 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS). `sw.js` is 
 
 ## Program, fuel, coach
 - The half-marathon block is gone. Old run sessions (`rune`/`runq`/`runl`/`tt5`, `s.run`) stay in storage and history, read-only (`OLD_RUNS`).
-- 5 lift days: `WEEKMAP` Mon/Tue/Wed/Fri/Sat, rotation `CYCLE` push → pull → legs → upper → lower, driven by what was last logged.
+- 5 lift days: `WEEKMAP` Mon/Tue/Wed/Fri/Sat, rotation `CYCLE` push → pull → legs → upper → lower, driven by what was last logged. After a 3-week break, or after Plan → Sessions → Restart (`nf4_cycstart`), it starts again at Push.
 - Fuel lives in `nf4_fuel` (`fuel[date]={burn, it:[{k,p,t,at}]}`), targets in `nf4_profile` (`prof`, defaults `PROF_DEF`). Calorie target = 7-day average Fitbit burn + surplus; protein = bodyweight × g/kg. Fitbit burn is typed in: the Fitbit Web API was shut off on 2 Nov 2026 and the Google Health API needs a Google Cloud project with restricted scopes.
 - `coachItems()` builds the Today coach card; `checkinText()` is the weekly summary the user pastes into the Claude chat.
 
@@ -37,5 +37,5 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS). `sw.js` is 
 - The app also runs as a private Claude artifact (NourFit). There `window.claude` exists: storage goes through the `MEM` cache (`ld`/`sv`/`del`), hydrated by `cloudBoot()` from db doc `store/state` (`{v:1,gz,at,sessions}`) and written back by the debounced `cloudFlush()`. localStorage is only a mirror. On GitHub Pages there is no `window.claude` and everything stays local.
 - The artifact sandbox blocks `alert`/`confirm`/`prompt`, service workers, `<a download>` and Web Share. Use `ask(msg, ok, {danger,input,cancel})` for dialogs; `exportData` uses the `downloads` capability inside Claude.
 - Photo calories ("Snap your food"): `snapFood` → `shrinkImg` → `sample.json` with the image (`SNAP_PROMPT`, Egypt-aware) → `snapDraw` (portion 0.5–2×, correction re-check) → `snapLog`. The button only shows when `window.claude.use` exists.
-- Design v3: graphite cards, volt `--hot` accent (text on it uses `--on-hot`), `--alert` for delete/danger, Barlow Condensed display type.
+- Design v3: graphite, orange `--hot` accent (Nour dislikes the old lime green) (text on it uses `--on-hot`), `--alert` for delete/danger, Barlow Condensed display type.
 - Layout v4: no boxed cards (`.band`/`.blk` are flat, split by a hairline). Today must fit one phone screen: hero + Start, three dials (`dial()`), quick actions (`.qas`), the top coach item (rest in `coachSheet()`), `weekStrip()`. Forms live in sheets (`fuelSheet`, `sessionSheet`, `planSheet`), not inline. `fuelOpen` tracks an open fuel sheet so `renderFuel` can refresh it.
