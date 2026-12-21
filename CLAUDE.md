@@ -32,3 +32,9 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS). `sw.js` is 
 ## Data compatibility
 - Storage keys are `nf4_*`. The backup format is v4 (`{app,v:4,fmt:'gz',d}`), and the payload adds `x` (custom exercises), `f` (fuel) and `pf` (profile). Old backups still import.
 - Before shipping, check that historical `sessionVol` and `bestE1` are unchanged against a real backup.
+
+## Claude artifact hosting
+- The app also runs as a private Claude artifact (NourFit). There `window.claude` exists: storage goes through the `MEM` cache (`ld`/`sv`/`del`), hydrated by `cloudBoot()` from db doc `store/state` (`{v:1,gz,at,sessions}`) and written back by the debounced `cloudFlush()`. localStorage is only a mirror. On GitHub Pages there is no `window.claude` and everything stays local.
+- The artifact sandbox blocks `alert`/`confirm`/`prompt`, service workers, `<a download>` and Web Share. Use `ask(msg, ok, {danger,input,cancel})` for dialogs; `exportData` uses the `downloads` capability inside Claude.
+- Photo calories ("Snap your food"): `snapFood` → `shrinkImg` → `sample.json` with the image (`SNAP_PROMPT`, Egypt-aware) → `snapDraw` (portion 0.5–2×, correction re-check) → `snapLog`. The button only shows when `window.claude.use` exists.
+- Design v3: graphite cards, volt `--hot` accent (text on it uses `--on-hot`), `--alert` for delete/danger, Barlow Condensed display type.
