@@ -1,6 +1,6 @@
 # Nour Fitness — working notes
 
-Single-file PWA: everything lives in `index.html` (CSS, markup, JS). `sw.js` is network-first for HTML; `.github/workflows/deploy.yml` (GitHub Pages, the only host: Netlify is blocked in Egypt) bumps `const VERSION` in `sw.js` on deploy.
+Single-file PWA: everything lives in `index.html` (CSS, markup, JS), plus `zxing.min.js` (@zxing/library 0.21.3 UMD, lazy-loaded by the barcode scanner). `sw.js` is network-first for HTML; `.github/workflows/deploy.yml` (GitHub Pages, the only host: Netlify is blocked in Egypt) bumps `const VERSION` in `sw.js` on deploy.
 
 ## Layout shell
 - `html`/`body` are `position:fixed; overflow:hidden`. Only `#app` scrolls. The document must never scroll: iOS standalone mode strands `position:fixed` bars mid-screen after the keyboard closes. Use `scrollTopApp()` / `SC()`, never `window.scrollTo`.
@@ -41,3 +41,4 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS). `sw.js` is 
 - Layout v4: no boxed cards (`.band`/`.blk` are flat, split by a hairline). Today must fit one phone screen: hero + Start, three dials (`dial()`), quick actions (`.qas`), the top coach item (rest in `coachSheet()`), `weekStrip()`. Forms live in sheets (`fuelSheet`, `sessionSheet`, `planSheet`), not inline. `fuelOpen` tracks an open fuel sheet so `renderFuel` can refresh it.
 - Food page (`p-food`, `renderFoodPage`): calorie dial, Snap meal, Scan pack, Quick add, My foods / Recent / Quick picks chips, today's list, 7-day bars. Nav is Today · Log · Food · Progress · Plan; Progress = History and Stats behind a `.seg2` switch (`go('stats')` lights the Progress tab).
 - Scan pack: `scanPack` tries `BarcodeDetector` (Android) and matches `myFoods` by code with no Claude call; otherwise `sample.json(PACK_PROMPT)` reads the barcode/label/product. Logged packs are saved to `myFoods` (`nf4_foods`, backup key `mf`).
+- Live scanner: `scanStart` → `liveScan` (getUserMedia, artifact `camera` capability) decodes frames with `decodeCanvas` (BarcodeDetector, else ZXing) → `gotCode` (My foods → Open Food Facts `offLookup` → photo the label). The Claude phone apps refuse live camera: that sets `nf_camno` in localStorage and later taps go straight to the photo picker, whose image is decoded locally first (`decodeBlob`).

@@ -714,6 +714,11 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 .fd-bar em{position:absolute;left:0;right:0;height:2px;background:var(--ink2);opacity:.5}
 .fd-b span{font-size:10.5px;color:var(--ink2);font-weight:600}
 .fd-d{color:var(--ink3)!important}.fd-d.now{color:var(--hot)!important}
+.cam{position:relative;margin:14px 0 10px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam-box{position:absolute;left:10%;right:10%;top:25%;bottom:25%;border:2px solid var(--hot);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.cam-box i{position:absolute;left:6%;right:6%;top:50%;height:2px;background:var(--hot);opacity:.8;animation:scanl 1.6s ease-in-out infinite}
+@keyframes scanl{0%,100%{transform:translateY(-38px)}50%{transform:translateY(38px)}}
 .seg2{display:flex;gap:4px;padding:4px;background:var(--lift2);border-radius:999px;margin:6px 0 18px}
 .seg2 button{flex:1;min-height:36px;border:none;border-radius:999px;background:none;color:var(--ink2);font:inherit;font-size:13.5px;font-weight:650;cursor:pointer}
 .seg2 button.on{background:var(--ink);color:var(--bg)}
@@ -870,7 +875,7 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 //    empty (new device / cleared data), never overwrites live data.
 const SEED_GZ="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";
 
-const BUILD='21 Dec · v5';
+const BUILD='21 Dec · v5.1';
 const K={s:'nf4_sessions',b:'nf4_body',c:'nf4_creatine',eq:'nf4_equip',
          draft:'nf4_draft',theme:'nf4_theme',rest:'nf4_rest',fuel:'nf4_fuel',prof:'nf4_profile',foods:'nf4_foods'};
 const LEGACY={s:'nf3_sessions',b:'nf3_stats',c:'nf3_creatine',eq:'nf3_equipment',tt:'nf3_tt5k'};
@@ -2447,11 +2452,11 @@ function go(p){
   document.querySelectorAll('.seg2 button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
 }
 function openSheet(html){
-  fuelOpen=null;
+  fuelOpen=null;if(typeof camStop==='function'&&!html.includes('cam-v'))camStop();
   document.getElementById('sheet-body').innerHTML=html;
   document.getElementById('sheet').classList.add('on');
 }
-function closeSheet(){fuelOpen=null;document.getElementById('sheet').classList.remove('on')}
+function closeSheet(){fuelOpen=null;camStop();document.getElementById('sheet').classList.remove('on')}
 function toggleTheme(){
   const cur=document.documentElement.getAttribute('data-theme');
   const nx=cur==='light'?'dark':'light';
@@ -2985,7 +2990,7 @@ function renderFoodPage(){
     </div>
     <div class="fd-acts">
       ${inClaude?`<button class="fd-a hot" onclick="snapOpen()">${svgI('snap')}<b>Snap meal</b><span>Photo of a plate</span></button>
-      <button class="fd-a" onclick="scanOpen()">${svgI('scan')}<b>Scan pack</b><span>Barcode or label</span></button>`:''}
+      <button class="fd-a" onclick="scanStart()">${svgI('scan')}<b>Scan pack</b><span>Barcode or label</span></button>`:''}
       <button class="fd-a" onclick="fuelSheet('food')">${svgI('food')}<b>Quick add</b><span>Type it in</span></button>
     </div>
     ${inClaude?`<input type="file" id="snap-in" accept="image/*" capture="environment" style="display:none" onchange="snapFood(this)"/>
@@ -3020,13 +3025,15 @@ kcal and protein are for ONE serving. If the photo shows no food product, set pr
 async function scanPack(inp){
   const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
   const blob=await shrinkImg(f,1400).catch(()=>f);
+  scanBlob(blob,pendingCode);
+}
+async function scanBlob(blob,hintCode){
   scanSrc=URL.createObjectURL(blob);
   // A barcode we've scanned before is answered instantly, without Claude.
-  let code='';
-  try{if('BarcodeDetector' in window){const bm=await createImageBitmap(blob);
-    const r=await new BarcodeDetector().detect(bm);code=(r[0]&&r[0].rawValue)||''}}catch(e){}
+  let code=hintCode||await decodeBlob(blob);
   const known=code&&myFoods.find(x=>x.code===code);
   if(known){scanRes={product:known.t,barcode:code,serving:known.s||'1 serving',kcal:known.k,protein:known.p,servings_per_pack:1,source:'saved'};scanQty=1;scanDraw();return}
+  if(code&&!hintCode){const off=await offLookup(code);if(off){scanRes=off;scanQty=1;scanDraw();return}}
   const sample=await sampleApi();
   if(!sample){toast('Scanning works in the Claude version of the app');return}
   openSheet(`<div class="sheet-h">Reading the pack</div>
@@ -3049,7 +3056,7 @@ function scanDraw(){
   const r=scanRes,q=scanQty,k=Math.round((+r.kcal||0)*q),p=Math.round((+r.protein||0)*q);
   const per=Math.max(1,+r.servings_per_pack||1);
   const qs=[.5,1,1.5,2,3];if(per>1&&!qs.includes(per))qs.push(per);
-  const src={label:'From the nutrition label',known:'From what Claude knows about this product',estimate:'Estimated, check the label',saved:'From My foods'}[r.source]||'';
+  const src={off:'From the Open Food Facts database',label:'From the nutrition label',known:'From what Claude knows about this product',estimate:'Estimated, check the label',saved:'From My foods'}[r.source]||'';
   openSheet(`<div class="sheet-h">${esc(r.product)}</div>
     <div class="sheet-p">${esc(r.serving||'1 serving')}: ${Math.round(+r.kcal||0)} kcal &middot; ${Math.round(+r.protein||0)} g protein${per>1?` &middot; ${per} per pack`:''}</div>
     <div class="sheet-p" style="color:var(--ink3)">${src}${r.barcode?` &middot; ${esc(r.barcode)}`:''}</div>
@@ -3065,8 +3072,120 @@ function scanDraw(){
 function scanLog(){
   const r=scanRes;if(!r)return;
   rememberFood({t:r.product,k:Math.round(+r.kcal||0),p:Math.round(+r.protein||0),code:r.barcode||'',s:r.serving||''});
-  closeSheet();addFood((+r.kcal||0)*scanQty,(+r.protein||0)*scanQty,r.product+(scanQty!==1?` ×${scanQty}`:''));
+  pendingCode='';closeSheet();addFood((+r.kcal||0)*scanQty,(+r.protein||0)*scanQty,r.product+(scanQty!==1?` ×${scanQty}`:''));
   if(curPage==='food')renderFoodPage();
+}
+
+// ── live scanner: camera stays open and reads barcodes by itself ──
+// Uses the native BarcodeDetector where it exists (Android/Chrome) and the
+// bundled ZXing decoder (zxing.min.js, loaded on first use) everywhere else.
+// Where the page can't open the camera (the Claude phone apps), it falls back
+// to taking a photo, which is decoded the same way before asking Claude.
+let camStream=null,camTimer=null,camBusy=false,pendingCode='',zxP=null,zxR=null;
+const camNo=()=>{try{return localStorage.getItem('nf_camno')==='1'}catch(e){return false}};
+function loadZX(){
+  if(window.ZXing)return Promise.resolve();
+  return zxP||(zxP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='zxing.min.js';
+    s.onload=res;s.onerror=()=>{zxP=null;rej(new Error('zxing'))};document.head.appendChild(s)}));
+}
+function zxReader(){
+  if(zxR)return zxR;const Z=window.ZXing,h=new Map(),F=Z.BarcodeFormat;
+  h.set(Z.DecodeHintType.POSSIBLE_FORMATS,[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128,F.QR_CODE]);
+  h.set(Z.DecodeHintType.TRY_HARDER,true);
+  zxR=new Z.MultiFormatReader();zxR.setHints(h);return zxR;
+}
+async function decodeCanvas(c){
+  try{if('BarcodeDetector' in window){const r=await new BarcodeDetector().detect(c);if(r[0])return r[0].rawValue}}catch(e){}
+  try{
+    await loadZX();const Z=window.ZXing,d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+    const g=new Uint8ClampedArray(c.width*c.height);
+    for(let i=0,j=0;j<g.length;i+=4,j++)g[j]=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;
+    const bmp=new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.RGBLuminanceSource(g,c.width,c.height)));
+    return zxReader().decode(bmp).getText();
+  }catch(e){return ''}
+}
+async function decodeBlob(blob){
+  try{
+    const bm=await createImageBitmap(blob),sc=Math.min(1,1200/Math.max(bm.width,bm.height));
+    const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);
+    c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await decodeCanvas(c);
+  }catch(e){return ''}
+}
+function camStop(){
+  clearTimeout(camTimer);camTimer=null;
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
+}
+function scanStart(){
+  if(camNo()||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){pendingCode='';scanOpen();return}
+  liveScan();
+}
+async function liveScan(){
+  pendingCode='';
+  openSheet(`<div class="sheet-h">Scan a pack</div>
+    <div class="cam"><video id="cam-v" playsinline muted autoplay></video><div class="cam-box"><i></i></div></div>
+    <p class="sheet-p" id="cam-st" style="text-align:center">Point the camera at the barcode</p>
+    <div class="btn-row" style="margin-top:12px"><button class="b b-hot b-s" onclick="camLabel()">Read the label instead</button>
+      <button class="b b-quiet b-s" onclick="closeSheet()">Close</button></div>`);
+  loadZX().catch(()=>{});
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+  }catch(e){
+    camStop();try{localStorage.setItem('nf_camno','1')}catch(_){}
+    openSheet(`<div class="sheet-h">Camera not available here</div>
+      <div class="sheet-p">The Claude app doesn't let pages open the camera live. Take a photo of the barcode or label instead: it's read the same way, and packs you've scanned before are matched instantly.</div>
+      <button class="b b-hot b-wide" style="margin-top:16px" onclick="closeSheet();scanOpen()">Take a photo</button>`);
+    return;
+  }
+  const v=document.getElementById('cam-v');if(!v){camStop();return}
+  v.srcObject=camStream;try{await v.play()}catch(e){}
+  const c=document.createElement('canvas');
+  const tick=async()=>{
+    if(!camStream)return;
+    if(!camBusy&&v.videoWidth){
+      camBusy=true;
+      const w=v.videoWidth,h=v.videoHeight,cw=Math.round(w*.8),ch=Math.round(h*.5);
+      const sc=Math.min(1,900/cw);c.width=Math.round(cw*sc);c.height=Math.round(ch*sc);
+      c.getContext('2d').drawImage(v,(w-cw)/2,(h-ch)/2,cw,ch,0,0,c.width,c.height);
+      const code=await decodeCanvas(c);camBusy=false;
+      if(code&&camStream){buzz(20);gotCode(code);return}
+    }
+    camTimer=setTimeout(tick,180);
+  };
+  tick();
+}
+async function camFrame(){
+  const v=document.getElementById('cam-v');if(!v||!v.videoWidth)return null;
+  const c=document.createElement('canvas');const sc=Math.min(1,1400/Math.max(v.videoWidth,v.videoHeight));
+  c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+}
+async function camLabel(){
+  const b=await camFrame();camStop();
+  if(!b){closeSheet();scanOpen();return}
+  scanBlob(b,pendingCode);
+}
+async function offLookup(code){
+  try{
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),3500);
+    const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,brands,quantity,serving_size,nutriments`,{signal:ctl.signal});
+    clearTimeout(t);if(!r.ok)return null;const j=await r.json();const p=j&&j.product;if(!p||!p.nutriments)return null;
+    const n=p.nutriments,ks=n['energy-kcal_serving'],k1=n['energy-kcal_100g'];if(!ks&&!k1)return null;
+    const name=[p.brands&&String(p.brands).split(',')[0],p.product_name,p.quantity].filter(Boolean).join(' ');
+    return {product:name||'Scanned item',barcode:code,serving:ks?(p.serving_size||'1 serving'):'100 g',
+      kcal:Math.round(ks||k1),protein:Math.round(ks?(n.proteins_serving||0):(n.proteins_100g||0)),servings_per_pack:1,source:'off',
+      note:ks?'':'Values are per 100 g: set servings to match what you ate, e.g. 0.4 for 40 g.'};
+  }catch(e){return null}
+}
+async function gotCode(code){
+  camStop();pendingCode=code;
+  const known=myFoods.find(x=>x.code===code);
+  if(known){scanRes={product:known.t,barcode:code,serving:known.s||'1 serving',kcal:known.k,protein:known.p,servings_per_pack:1,source:'saved'};scanQty=1;scanDraw();return}
+  openSheet(`<div class="sheet-h">Barcode ${esc(code)}</div><p class="sheet-p" id="cam-st">Looking it up…</p>`);
+  const off=await offLookup(code);
+  if(off){scanRes=off;scanQty=1;scanDraw();return}
+  openSheet(`<div class="sheet-h">New product</div>
+    <div class="sheet-p">Barcode ${esc(code)} isn't in My foods yet. Take a photo of the nutrition label or the front of the pack and Claude will read it. After that, this barcode is instant.</div>
+    <button class="b b-hot b-wide" style="margin-top:16px" onclick="closeSheet();scanOpen()">Photo the label</button>`);
 }
 
 
