@@ -1,6 +1,6 @@
 # Nour Fitness — working notes
 
-Single-file PWA: everything lives in `index.html` (CSS, markup, JS). `sw.js` is network-first for HTML; `build.sh` / `deploy.yml` bump `const VERSION` in `sw.js` on deploy.
+Single-file PWA: everything lives in `index.html` (CSS, markup, JS). `sw.js` is network-first for HTML; `.github/workflows/deploy.yml` (GitHub Pages, the only host: Netlify is blocked in Egypt) bumps `const VERSION` in `sw.js` on deploy.
 
 ## Layout shell
 - `html`/`body` are `position:fixed; overflow:hidden`. Only `#app` scrolls. The document must never scroll: iOS standalone mode strands `position:fixed` bars mid-screen after the keyboard closes. Use `scrollTopApp()` / `SC()`, never `window.scrollTo`.
