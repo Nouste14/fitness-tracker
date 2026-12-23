@@ -727,6 +727,10 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 .sh-day{font-family:inherit;font-size:13px;color:var(--hot);font-weight:650;margin-left:6px}
 .fs-q{width:100%;margin-top:18px;min-height:42px}
 .pkl{margin-top:6px;display:block}
+.sn-note{width:100%;margin-top:14px;min-height:64px;resize:none;font:inherit;padding:12px 14px;line-height:1.35}
+.b svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.sn-q{border-left:3px solid var(--hot)}
+.sn-q b{color:var(--hot);font-weight:700}
 .stps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
 .stps label{display:block;font-size:11.5px;color:var(--ink3);font-weight:650;margin-bottom:6px}
 .stp{display:flex;align-items:center;justify-content:space-between;background:var(--lift2);border-radius:14px;height:48px;padding:0 4px}
@@ -900,7 +904,7 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 //    empty (new device / cleared data), never overwrites live data.
 const SEED_GZ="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";
 
-const BUILD='22 Dec · v5.3';
+const BUILD='23 Dec · v5.4';
 const K={s:'nf4_sessions',b:'nf4_body',c:'nf4_creatine',eq:'nf4_equip',
          draft:'nf4_draft',theme:'nf4_theme',rest:'nf4_rest',fuel:'nf4_fuel',prof:'nf4_profile',foods:'nf4_foods'};
 const LEGACY={s:'nf3_sessions',b:'nf3_stats',c:'nf3_creatine',eq:'nf3_equipment',tt:'nf3_tt5k'};
@@ -2897,12 +2901,26 @@ setInterval(()=>{
 // ═══════════════════════════════════════════════════════════════
 //  FOOD PHOTO — snap a plate, Claude estimates it (Claude version only)
 // ═══════════════════════════════════════════════════════════════
-let snapRes=null,snapMul=1,snapBlob=null;
+let snapRes=null,snapMul=1,snapBlob=null,snapNote='';
 async function sampleApi(){
   try{return window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){return null}
 }
+// Snap opens a sheet first: an optional note says what the food is, so Claude doesn't have to guess.
 function snapOpen(){
+  openSheet(`<div class="sheet-h">Snap a meal</div>
+    <div class="sheet-p">Add a note if the photo might not say it all: what it is, where it's from, how much you ate.</div>
+    <textarea class="in sn-note" id="sn-note" rows="2" placeholder="e.g. hawawshi from Abou Haidar, ate half" maxlength="200">${esc(snapNote)}</textarea>
+    <button class="b b-hot b-wide" style="margin-top:14px" onclick="snapGo()">${svgI('snap')} Take photo</button>
+    <button class="b b-quiet b-wide" style="margin-top:8px" onclick="snapText()">No photo, just use the note</button>`);
+}
+function snapGo(){
+  snapNote=(document.getElementById('sn-note')?.value||'').trim();
   const i=document.getElementById('snap-in');if(i)i.click();
+}
+function snapText(){
+  snapNote=(document.getElementById('sn-note')?.value||'').trim();
+  if(!snapNote){toast('Type what you ate first');document.getElementById('sn-note')?.focus();return}
+  snapBlob=null;snapRun('');
 }
 async function shrinkImg(file,max){
   const url=URL.createObjectURL(file);
@@ -2914,28 +2932,32 @@ async function shrinkImg(file,max){
     return await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
   }finally{URL.revokeObjectURL(url)}
 }
-const SNAP_PROMPT=hint=>`You are a sports nutritionist estimating a meal from one photo, for a man in Egypt on a lean bulk who logs calories and protein.
+const SNAP_PROMPT=(hint,noPhoto)=>`You are a sports nutritionist estimating a meal from ${noPhoto?'a short description (there is no photo)':'one photo'}, for a man in Egypt on a lean bulk who logs calories and protein.
 The food may be Egyptian (koshari, foul medames, ta'meya, feteer, mahshi, molokhia, hawawshi, kofta, shawarma, baladi bread, rice with vermicelli...) or anything else. Name dishes by their usual name.
 Estimate each visible item's portion in grams, then kcal and protein in grams. Include cooking oil, ghee, tahini and sauces that are typical for the dish. Use plate, cutlery and hands for scale.
-${hint?`The person adds: "${hint.replace(/"/g,"'").slice(0,200)}". Trust this over the photo.\n`:''}If the photo shows no food, return an empty items list and say so in note.
+${hint?`The person says: "${hint.replace(/"/g,"'").slice(0,400)}". Trust this over the photo.\n`:''}If the photo shows no food, return an empty items list and say so in note.
+If you are unsure what a main item is, or how much of it there is, ask one short question in "question" (e.g. "Is this beef or chicken kofta?"); otherwise leave it empty.
 Reply with JSON only, no prose, in this shape:
-{"items":[{"name":"string","grams":0,"kcal":0,"protein":0}],"kcal":0,"protein":0,"low":0,"high":0,"confidence":"low|medium|high","note":"one short sentence: what drives the uncertainty, or a tip"}
+{"items":[{"name":"string","grams":0,"kcal":0,"protein":0}],"kcal":0,"protein":0,"low":0,"high":0,"confidence":"low|medium|high","question":"","note":"one short sentence: what drives the uncertainty, or a tip"}
 kcal and protein are the totals; low and high bound the kcal total.`;
 async function snapFood(inp){
   const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
   snapBlob=await shrinkImg(f,1100).catch(()=>f);
   snapRun('');
 }
-async function snapRun(hint){
+async function snapRun(extra){
   const sample=await sampleApi();
   if(!sample){toast('Photo estimates work in the Claude version of the app');return}
-  try{const l=await sample.limits();if(l&&l.images===false){toast('Images are not available here');return}}catch(e){}
-  const src=URL.createObjectURL(snapBlob);
-  openSheet(`<div class="sheet-h">Reading your plate</div>
-    <img src="${src}" alt="" style="width:100%;max-height:240px;object-fit:cover;border-radius:16px;margin-top:14px"/>
+  if(snapBlob)try{const l=await sample.limits();if(l&&l.images===false){toast('Images are not available here');return}}catch(e){}
+  const hint=[snapNote,(extra||'').trim()].filter(Boolean).join('. ');
+  const src=snapBlob?URL.createObjectURL(snapBlob):null;
+  openSheet(`<div class="sheet-h">${src?'Reading your plate':'Working it out'}</div>
+    ${src?`<img src="${src}" alt="" style="width:100%;max-height:240px;object-fit:cover;border-radius:16px;margin-top:14px"/>`:''}
+    ${hint?`<p class="sheet-p" style="margin-top:12px">&ldquo;${esc(hint)}&rdquo;</p>`:''}
     <p class="sheet-p" id="snap-st" style="margin-top:14px">Claude is identifying the food and portions…</p>`);
   try{
-    const r=await sample.json(SNAP_PROMPT(hint),{images:[snapBlob],modelTier:'default'});
+    const r=await sample.json(SNAP_PROMPT(hint,!src),src?{images:[snapBlob],modelTier:'default'}:{modelTier:'default'});
+    if(extra)snapNote=hint;
     if(!r||!Array.isArray(r.items))throw {code:'bad'};
     snapRes=r;snapMul=1;snapDraw(src);
   }catch(e){
@@ -2953,18 +2975,18 @@ function snapDraw(src){
       <div class="lr-main"><div class="lr-t">${esc(x.name)}</div><div class="lr-s">~${Math.round((+x.grams||0)*m)} g</div></div>
       <span style="font-size:13px;color:var(--ink2)">${Math.round((+x.kcal||0)*m)} kcal &middot; ${Math.round((+x.protein||0)*m)} g</span></div>`).join('')
       :'<p class="sheet-p">No food found in the photo.</p>'}</div>
-    ${r.note?`<div class="notice">${esc(r.note)}</div>`:''}
+    ${r.question?`<div class="notice sn-q"><b>Claude asks:</b> ${esc(r.question)}</div>`:r.note?`<div class="notice">${esc(r.note)}</div>`:''}
     <div class="fld" style="margin-top:16px"><label>How much did you eat?</label>
       <div class="chips" style="margin:0">${muls.map(v=>`<button class="chip${v===m?' on':''}" onclick="snapMul=${v};snapDraw(${src?`'${src}'`:'null'})">${v===1?'All of it':v+'×'}</button>`).join('')}</div></div>
     <div class="fu-in" style="grid-template-columns:1fr auto;margin-top:4px">
-      <input class="in" id="snap-h" placeholder="Correct it, e.g. 2 pieces, no oil" style="min-height:44px"/>
+      <input class="in" id="snap-h" placeholder="${r.question?'Answer it here':'Correct it, e.g. 2 pieces, no oil'}" style="min-height:44px"/>
       <button class="b b-quiet b-s" style="min-height:44px" onclick="snapRun(document.getElementById('snap-h').value)">Re-check</button></div>
     <button class="b b-hot b-wide" style="margin-top:16px" ${r.items.length?'':'disabled'} onclick="snapLog()">Log ${k} kcal &middot; ${p} g</button>`);
 }
 function snapLog(){
   const r=snapRes;if(!r)return;
   const name=r.items.map(x=>x.name).slice(0,3).join(', ')||'Photo meal';
-  closeSheet();addFood((+r.kcal||0)*snapMul,(+r.protein||0)*snapMul,'📷 '+name);
+  snapNote='';closeSheet();addFood((+r.kcal||0)*snapMul,(+r.protein||0)*snapMul,(snapBlob?'📷 ':'')+name);
   if(curPage==='food')renderFoodPage();
 }
 // ═══════════════════════════════════════════════════════════════
