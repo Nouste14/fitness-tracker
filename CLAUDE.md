@@ -27,6 +27,7 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS), plus `zxing
 - The half-marathon block is gone. Old run sessions (`rune`/`runq`/`runl`/`tt5`, `s.run`) stay in storage and history, read-only (`OLD_RUNS`).
 - 5 lift days: `WEEKMAP` Mon/Tue/Wed/Fri/Sat, rotation `CYCLE` push → pull → legs → upper → lower, driven by what was last logged. After a 3-week break, or after Plan → Sessions → Restart (`nf4_cycstart`), it starts again at Push.
 - Fuel lives in `nf4_fuel` (`fuel[date]={burn, it:[{k,p,t,at}]}`), targets in `nf4_profile` (`prof`, defaults `PROF_DEF`). Calorie target = 7-day average Fitbit burn + surplus; protein = bodyweight × g/kg. Fitbit burn is typed in: the Fitbit Web API was shut off on 2 Nov 2026 and the Google Health API needs a Google Cloud project with restricted scopes.
+- Water: `nf4_water` (`water[date]=ml`, backup key `w`), one tap = `GLASS` 250 ml toward `WATER_GOAL` 3 L (Today quick action, Food page − / + glass, undo toast). Not strict tracking; creatine needs no extra water.
 - `coachItems()` builds the Today coach card; `checkinText()` is the weekly summary the user pastes into the Claude chat.
 
 ## Data compatibility
