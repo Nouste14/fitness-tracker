@@ -14,7 +14,7 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS), plus `zxing
 - Destructive actions (delete set, remove exercise, swap, split) take `snapState()` first and pass `restoreState(snap)` to `toast(msg, undo)`.
 - Swap with logged sets offers two choices: split (old exercise keeps the done sets and the new one gets the remaining sets) or relabel.
 - `editId` puts the logger in edit mode for a saved lift (History → Edit sets). Finishing replaces that session in place and keeps its original duration.
-- `startSession` never silently replaces a session in progress.
+- `startSession` never silently replaces a session in progress, including one only in storage after the app was closed (`draftHasWork`: asks Resume or Discard). Boot reopens a draft with work less than 12 h old, and the Log tab restores one instead of showing the picker. Cloud saves are debounced 500 ms and flushed on `visibilitychange`/`pagehide`.
 
 ## Exercise library
 - `LIB` maps each exercise to `[group, pattern, eq, aliases]`. The swap picker ranks by same equipment, then same pattern, then `RELATED` patterns, then usage.
