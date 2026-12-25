@@ -28,7 +28,8 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS), plus `zxing
 - 5 lift days: `WEEKMAP` Mon/Tue/Wed/Fri/Sat, rotation `CYCLE` push → pull → legs → upper → lower, driven by what was last logged. After a 3-week break, or after Plan → Sessions → Restart (`nf4_cycstart`), it starts again at Push.
 - Fuel lives in `nf4_fuel` (`fuel[date]={burn, it:[{k,p,t,at}]}`), targets in `nf4_profile` (`prof`, defaults `PROF_DEF`). Calorie target = 7-day average Fitbit burn + surplus; protein = bodyweight × g/kg. Fitbit burn is typed in: the Fitbit Web API was shut off on 2 Nov 2026 and the Google Health API needs a Google Cloud project with restricted scopes.
 - Water: `nf4_water` (`water[date]=ml`, backup key `w`), one tap = `GLASS` 250 ml toward `WATER_GOAL` 3 L (Today quick action, Food page − / + glass, undo toast). Not strict tracking; creatine needs no extra water.
-- `coachItems()` builds the Today coach card; `checkinText()` is the weekly summary the user pastes into the Claude chat.
+- `coachItems()` builds the Today coach card; `checkinText()` is the weekly summary (also copyable for the Claude chat).
+- Weekly review in the app: `autoReview()` on boot runs `runReview` on Fridays (or after 7 days) via `sample.json(REVIEW_PROMPT + reviewInput())`; stored in `nf4_review` `{date,verdict,actions,fixes,seen}` and shown as the top coach item until read (`reviewSheet`). Coach sheet has a Weekly review button.
 
 ## Data compatibility
 - Storage keys are `nf4_*`. The backup format is v4 (`{app,v:4,fmt:'gz',d}`), and the payload adds `x` (custom exercises), `f` (fuel) and `pf` (profile). Old backups still import.
