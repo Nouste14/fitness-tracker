@@ -1,7 +1,7 @@
 {
   "name": "Nour Fitness",
   "short_name": "NourFit",
-  "description": "Strength and half marathon training log",
+  "description": "Muscle-building training log, fuel tracker and coach",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
