@@ -3830,7 +3830,7 @@ function muscleSheet(g){
     <div class="mq-x"><span>8 weeks ago</span><span>Last 7 days</span></div>
     ${many.length?`<div class="mq-k" style="margin-top:26px"><b>Every ${g.toLowerCase()} lift</b><span>Drag a line to see each day</span></div>`:''}
     ${many.map((l,i)=>`<div class="mq-l"><div class="mq-t"><b>${esc(l.n)}</b><span>${stIco(l.c.odd?'flat':stOf(l.c.p))}${pctTxt(l.c.p)}</span></div>
-      ${sparkLine(l.pts,{w:330,h:64,dots:1,cls:'mq-s st-'+(l.c.odd?'flat':stOf(l.c.p)),attrs:`data-i="${i}" onpointerdown="msMove(event)" onpointermove="msMove(event)" onpointerleave="msOut(event)" onpointercancel="msOut(event)"`})}
+      ${sparkLine(l.pts,{w:330,h:64,dots:1,cls:'mq-s mz-'+(l.c.odd?'flat':stOf(l.c.p)),attrs:`data-i="${i}" onpointerdown="msMove(event)" onpointermove="msMove(event)" onpointerleave="msOut(event)" onpointercancel="msOut(event)"`})}
       <div class="mq-c" id="mq-c${i}">${msCap(l.c)}</div>${l.c.odd?'<div class="mq-q">Not counted: a jump this big is usually a different machine or a change in how the weight was logged.</div>':''}</div>`).join('')}
     ${one.length?`<div class="mq-k" style="margin-top:26px"><b>Done once</b><span>No comparison yet</span></div>
       ${one.map(l=>`<div class="mq-o"><span>${esc(l.n)}</span><span>${setTxt(l.pts[0].x)}</span></div>`).join('')}`:''}
