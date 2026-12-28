@@ -32,6 +32,11 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS), plus `zxing
 - Daily review in the app: `autoReview()` on boot runs `runReview` once a day (first open) via `sample.json(REVIEW_PROMPT + reviewInput())`; stored in `nf4_review` `{date,verdict,actions,fixes,seen}` and shown as the top coach item until read (`reviewSheet`). Coach sheet has a Daily review button.
 - Workout analysis: `finishLift` → `runPlan(sess)` sends `PLAN_PROMPT + planInput(sess)` (the session, the last 3 of that type, 14-day sets by muscle × equipment, the template with `altsFor()` candidates). Result in `nf4_plan[type]` `{from,summary,gaps,targets,swaps:[{from,to,why}],seen}`; shown in the finish summary (`planBlock`), as a coach item (`planSheetFor`), and applied by `startSession` → `planEx()` only while `from` is still the latest session of that type. Swaps are validated against `altsFor()` so they only ever pick an existing name (own history; old sessions untouched).
 
+## Stats (Progress → Stats)
+- Organised by muscle, inline SVG only (Chart.js is gone). `muscleStats()` → headline, front/back body map (`bodyFig`, `BODY_F`/`BODY_B` half shapes mirrored), one row per muscle; tap opens `muscleSheet(g)` with weekly sets and every lift's line drawn at once. Never bring back a pick-an-exercise dropdown.
+- A lift is only compared with itself (`liftChange`: best of first 2 vs last 2 sessions in the range `nf4_strange`, days, 0 = all). A muscle's number is the median of its lifts; jumps of +50% / −40% or more are shown but not counted (`odd`: machine or logging change). No sets for 14 days = "Not trained lately".
+- Its CSS classes use the prefixes `mz-`, `mq-`, `mb-`, `mk-` (`st-` belongs to the logger).
+
 ## Data compatibility
 - Storage keys are `nf4_*`. The backup format is v4 (`{app,v:4,fmt:'gz',d}`), and the payload adds `x` (custom exercises), `f` (fuel) and `pf` (profile). Old backups still import.
 - Before shipping, check that historical `sessionVol` and `bestE1` are unchanged against a real backup.

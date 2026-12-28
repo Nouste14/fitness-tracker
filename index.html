@@ -13,7 +13,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 /* ═══════════════════════════════════════════════════════════════
    NOUR FITNESS — design language
@@ -454,19 +453,11 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 .cr-x.now{box-shadow:0 0 0 1.5px var(--hot)}
 
 /* data */
-.chart{position:relative;height:190px;margin-top:6px}
 .tb{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .tb th{text-align:left;padding:0 4px 10px;font-size:10px;font-weight:700;letter-spacing:.1em;
   text-transform:uppercase;color:var(--ink3);border-bottom:1px solid var(--rule)}
 .tb td{padding:12px 4px;border-bottom:1px solid var(--rule)}
 .tb tr:last-child td{border-bottom:none}
-.mu{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
-.mu-i{padding:14px 0;border-bottom:1px solid var(--rule)}
-.mu-i:nth-child(odd){padding-right:16px}
-.mu-i:nth-child(even){padding-left:16px;border-left:1px solid var(--rule)}
-.mu-n{font-size:12px;font-weight:550;color:var(--ink2)}
-.mu-v{font-size:22px;margin-top:5px}
-.mu-t{font-size:11px;color:var(--ink3);font-weight:500}
 .seg{display:flex;gap:2px;margin-bottom:22px;border-bottom:1px solid var(--rule)}
 .seg button{flex:1;min-height:42px;border:none;background:none;color:var(--ink3);font-size:13px;
   font-weight:550;cursor:pointer;font-family:inherit;position:relative;transition:color .18s;letter-spacing:-.01em}
@@ -778,6 +769,74 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 .dl-r{max-width:96px}
 #p-today.on{gap:18px}
 .hero-row{margin-top:14px}
+
+/* ── STATS: progress per muscle ── */
+:root{--s-up:#4ADE80;--s-down:#FFB224;--s-flat:#8D95A1;--s-sil:#1B1E23}
+[data-theme="light"]{--s-up:#0E9F6E;--s-down:#B45309;--s-flat:#7C838D;--s-sil:#DDDFD9}
+.mz-up{--s:var(--s-up)}.mz-down{--s:var(--s-down)}.mz-flat,.mz-new{--s:var(--s-flat)}.mz-off{--s:var(--s-flat)}
+.mz-h{font-family:'Barlow Condensed','Archivo',sans-serif;font-size:29px;font-weight:700;line-height:1.08;margin:2px 0 0;text-wrap:balance}
+.mz-p{font-size:14px;color:var(--ink2);line-height:1.45;margin:7px 0 0;text-wrap:pretty}
+.mz-rg{display:flex;gap:4px;margin:14px 0 6px}
+.mz-rg button{flex:1;min-height:40px;border:none;background:none;color:var(--ink2);font:inherit;font-size:13px;font-weight:600;border-radius:10px;cursor:pointer;white-space:nowrap}
+.mz-rg button.on{background:var(--lift2);color:var(--ink)}
+.mb{display:flex;justify-content:center;gap:26px;margin:8px 0 4px}
+.mb figure{margin:0;text-align:center}
+.mb svg{height:270px;width:auto;display:block}
+.mb figcaption{font-size:12px;color:var(--ink2);margin-top:4px}
+.mb-s{fill:var(--s-sil)}
+.mb-m{fill:var(--s);stroke:var(--bg);stroke-width:1;cursor:pointer}
+.mb-m.mz-off,.mb-m.mz-new{fill:var(--s-sil);stroke:var(--s-flat);stroke-width:.8;stroke-dasharray:2 1.6}
+.mz-lg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:12px;color:var(--ink2);margin:10px 0 22px}
+.mz-lg span{display:inline-flex;align-items:center;gap:6px}
+.mz-lg i{width:10px;height:10px;border-radius:3px;background:var(--s)}
+.mz-lg i.mz-off{background:none;border:1px dashed var(--s-flat)}
+.mz-hd{display:grid;grid-template-columns:minmax(0,1fr) 92px 74px;gap:12px;font-size:12px;color:var(--ink2);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.mz-hd span:nth-child(2){white-space:nowrap}.mz-hd span:nth-child(3){text-align:right}
+.mz-r{display:grid;grid-template-columns:minmax(0,1fr) 92px 74px;gap:12px;align-items:center;width:100%;min-height:60px;padding:9px 0;border:none;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mz-r:active{opacity:.6}
+.mz-n{min-width:0;display:flex;flex-direction:column;gap:1px}
+.mz-n b{font-size:16px;font-weight:650}
+.mz-n span{font-size:12px;color:var(--ink2);line-height:1.3}
+.mz-c{display:block;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.mz-c b{color:var(--ink);font-weight:650}
+.mz-t{display:block;position:relative;height:6px;border-radius:3px;background:var(--lift2);margin-top:6px;overflow:hidden}
+.mz-t i{position:absolute;top:0;bottom:0}
+.mz-z{background:var(--rule2)}
+.mz-f{left:0;background:var(--ink);border-radius:3px}
+.mz-v{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-variant-numeric:tabular-nums}
+.mz-v b{font-family:'Barlow Condensed','Archivo',sans-serif;font-size:22px;font-weight:700}
+.mz-i{width:18px;height:18px;flex:none}
+.mz-i path{fill:none;stroke:var(--s);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mz-w{grid-column:2/3}.mz-w .mk{width:92px;height:auto;display:block}
+.mz-r>svg:last-child{justify-self:end;width:20px;height:20px;color:var(--ink3)}
+.mk polyline{fill:none;stroke:var(--s,var(--ink2));stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mk-d{fill:var(--s,var(--ink2))}
+.mk-e{fill:var(--s,var(--ink2));stroke:var(--bg);stroke-width:2}
+.mq-s .mk-e{stroke:var(--card)}
+.mk circle.hit{fill:var(--ink);stroke:var(--bg);stroke-width:2;r:5px}
+.mq-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mq-h span{display:inline-flex;align-items:center;gap:5px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.mq-k{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:22px;font-size:12px;color:var(--ink2)}
+.mq-k b{font-size:15px;color:var(--ink);font-weight:650}
+.mq-b{position:relative;display:flex;gap:8px;height:112px;margin-top:22px;border-bottom:1px solid var(--rule2)}
+.mq-b span{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.mq-b span i{width:100%;max-width:24px;background:var(--s-flat);border-radius:4px 4px 0 0}
+.mq-b span.now i{background:var(--hot)}
+.mq-b em{font-style:normal;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;margin-bottom:3px}
+.mq-b .now em{color:var(--ink);font-weight:650}
+.mq-z{position:absolute;left:0;right:0;background:var(--lift2);border-radius:4px}
+.mq-x{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:6px}
+.mq-l{padding:14px 0 12px;border-bottom:1px solid var(--rule)}
+.mq-t{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.mq-t b{font-weight:600}
+.mq-t span{display:inline-flex;align-items:center;gap:4px;font-weight:650;font-variant-numeric:tabular-nums;flex:none}
+.mq-s{display:block;width:100%;height:auto;margin:6px 0 4px;touch-action:pan-y;cursor:crosshair}
+.mq-c{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink2);min-height:18px}
+.mq-c b{color:var(--ink);font-weight:600}
+.mq-q{font-size:12px;color:var(--ink2);line-height:1.4;margin-top:6px}
+.mq-o{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.mq-o span:last-child{color:var(--ink2);flex:none}
+.mq-f{font-size:12.5px;color:var(--ink2);line-height:1.5;margin:18px 0 0}
 </style>
 </head>
 <body>
@@ -861,11 +920,6 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 
   <section class="pg" id="p-stats">
     <div class="seg2"><button data-p="hist" onclick="go('hist')">History</button><button data-p="stats" onclick="go('stats')">Stats</button></div>
-    <div class="seg" id="s-seg">
-      <button class="on" onclick="setSTab('str',this)">Strength</button>
-      <button onclick="setSTab('vol',this)">Volume</button>
-      <button onclick="setSTab('body',this)">Body</button>
-    </div>
     <div id="s-body"></div>
   </section>
 
@@ -919,7 +973,7 @@ html.kb .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 58px)}
 //    empty (new device / cleared data), never overwrites live data.
 const SEED_GZ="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";
 
-const BUILD='28 Dec · v5.9';
+const BUILD='28 Dec · v6.0';
 const K={s:'nf4_sessions',b:'nf4_body',c:'nf4_creatine',eq:'nf4_equip',
          draft:'nf4_draft',theme:'nf4_theme',rest:'nf4_rest',fuel:'nf4_fuel',prof:'nf4_profile',foods:'nf4_foods',water:'nf4_water',review:'nf4_review',plan:'nf4_plan'};
 const LEGACY={s:'nf3_sessions',b:'nf3_stats',c:'nf3_creatine',eq:'nf3_equipment',tt:'nf3_tt5k'};
@@ -1686,7 +1740,7 @@ function topSetText(name){
 //  can never lose a value you typed.
 // ═══════════════════════════════════════════════════════════════
 let actType=null, actStart=null, clockT=null, exList=[], curPage='today', editId=null;
-let hFilter='all', sTab='str', charts={};
+let hFilter='all';
 const RPE_V=[6,7,8,9,10];
 const blankSet=()=>({reps:'',weight:'',rpe:'',done:false,warmup:false});
 function progOf(t){
@@ -2529,7 +2583,6 @@ function toggleTheme(){
   const nx=cur==='light'?'dark':'light';
   document.documentElement.setAttribute('data-theme',nx);
   sv(K.theme,nx);paintThemeIcon();
-  Object.values(charts).forEach(c=>{try{c.destroy()}catch(e){}});charts={};
   if(curPage==='stats')renderStats();
 }
 function paintThemeIcon(){
@@ -3634,118 +3687,175 @@ async function delSess(id){
   sessions=sessions.filter(s=>s.id!==id);saveSessions();renderHist();toast('Deleted');
 }
 
-// ═══ STATS ═══
-function setSTab(t,b){sTab=t;document.querySelectorAll('#s-seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderStats()}
-const cDestroy=k=>{if(charts[k]){try{charts[k].destroy()}catch(e){}delete charts[k]}};
-function chartOpts(){
-  const light=document.documentElement.getAttribute('data-theme')==='light';
-  const grid=light?'rgba(0,0,0,.06)':'rgba(255,255,255,.06)';
-  const tick=light?'#64646e':'#8e8e9e';
-  return {responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false}},
-    scales:{x:{grid:{color:grid},ticks:{color:tick,font:{size:10}}},
-            y:{grid:{color:grid},ticks:{color:tick,font:{size:10}}}}};
+// ═══ STATS: progress per muscle ═══
+// Everything is inline SVG, no chart library. A muscle's number is the median change of its
+// own lifts, each compared only with itself, so switching machines never fakes progress.
+const ST_RANGES=[[28,'4 weeks'],[91,'3 months'],[182,'6 months'],[0,'All']];
+const ST_STALE=14, ST_BAND=5;   // days without a set = not trained lately; under ±5% (about a rep) = holding
+const ST_L={up:'Stronger',flat:'Holding',down:'Weaker',new:'Building a baseline',off:'Not trained lately'};
+let stRange=+(ld('nf4_strange')??91);
+const median=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const agoTxt=d=>{const n=daysSince(d);return n<=0?'today':n===1?'yesterday':n<14?`${n} days ago`:n<60?`${Math.round(n/7)} weeks ago`:`${Math.round(n/30)} months ago`};
+const setTxt=x=>+x.weight?`${+x.weight} kg × ${x.reps}`:`${x.reps} reps`;
+const pctTxt=p=>`${p>0?'+':p<0?'−':''}${Math.abs(p)}%`;
+const stOf=p=>p>=ST_BAND?'up':p<=-ST_BAND?'down':'flat';
+// Best working set per day. Lifts never loaded (pull-ups, dips) are scored on reps instead.
+function liftPoints(from){
+  const by={};
+  sessions.forEach(s=>{if(typeKind(s.type)==='lift'||(s.exercises||[]).length)(s.exercises||[]).forEach(e=>{
+    const d=(e.sets||[]).filter(x=>x.done&&!x.warmup&&+x.reps>0);if(!d.length)return;
+    (by[e.name]=by[e.name]||[]).push({d:s.date,sets:d});
+  })});
+  const out={};
+  Object.entries(by).forEach(([n,a])=>{
+    const loaded=a.some(p=>p.sets.some(x=>+x.weight)),days={};
+    a.forEach(p=>p.sets.forEach(x=>{
+      if(loaded&&!+x.weight)return;
+      const v=loaded?e1rm(sLoad(n,x.weight),+x.reps):+x.reps;
+      if(v>0&&(!days[p.d]||v>days[p.d].v))days[p.d]={d:p.d,v,x};
+    }));
+    const pts=Object.values(days).filter(p=>!from||p.d>=from).sort((p,q)=>p.d<q.d?-1:1);
+    if(pts.length)out[n]=pts;
+  });
+  return out;
 }
+// Then = best of the first two sessions, now = best of the last two, once there are four.
+function liftChange(pts){
+  if(pts.length<2)return null;
+  const k=pts.length>=4?2:1,top=a=>a.reduce((p,q)=>q.v>p.v?q:p);
+  const a=top(pts.slice(0,k)),b=top(pts.slice(-k));
+  const p=Math.round((b.v/a.v-1)*100);
+  return {a,b,p,odd:p>=50||p<=-40};   // a jump that size is another machine or a logging change, not muscle
+}
+function muscleStats(){
+  const from=stRange?dayOff(-stRange):'',pts=liftPoints(from),wk=weekSets(),last={};
+  sessions.forEach(s=>(s.exercises||[]).forEach(e=>{const g=grp(e.name);
+    if(g&&(e.sets||[]).some(x=>x.done&&!x.warmup)&&(!last[g]||s.date>last[g]))last[g]=s.date}));
+  return GROUPS.map(g=>{
+    const lifts=Object.keys(pts).filter(n=>grp(n)===g).map(n=>({n,pts:pts[n],c:liftChange(pts[n])}))
+      .sort((a,b)=>b.pts.length-a.pts.length);
+    const ch=lifts.filter(l=>l.c&&!l.c.odd).map(l=>l.c.p),p=ch.length?Math.round(median(ch)):null;
+    const st=!last[g]||daysSince(last[g])>=ST_STALE?'off':p==null?'new':stOf(p);
+    return {g,lifts,n:ch.length,p,st,last:last[g]||'',sets:wk[g]||0,t:TARGETS[g]||[8,14]};
+  });
+}
+// Half figures, mirrored around x=50. Each shape is one muscle and opens it.
+const BODY_SIL='M49.5 5C55.5 5 57.8 9 57.4 15C57 19.5 56 22.5 54.5 25L55 31C60 35 66 35.5 71 37.5C77 39.5 79 46 79 53C80 62 82 70 83.5 78C85 86 87 94 88 101C90 105 89 111 86 112C83 111 82 106 82 102C79 94 76 86 75 79C72 72 71 66 70 61C69 68 67.5 75 67 82C68 90 69.5 97 70 105C70.5 118 68 130 66 142C67 150 66.5 159 64 168C62.5 176 62 182 62.5 186C66 189 67 193 64 194L56 194C54.5 190 56 184 55.5 178C54 168 53 156 53.5 146C52.5 132 51.5 120 50.5 109L49.5 109Z';
+const BODY_F=[['Chest','M51 40C57 38 64 39 67.5 43C68.5 49 66 55 60 57C56 58 52.5 57 51 54.500Z'],
+  ['Shoulders','M69 39.500C75 40 78 46 77.8 53.500C74 53.5 70.5 51 69.3 47C68.3 44 68.2 41 69 39.500Z'],
+  ['Biceps','M71 53.500C74 55 77 55.5 78 57.500C79 64 80 69 80 74C77 75 74.5 73 73.5 70C71.8 65 71 59 71 53.500Z'],
+  ['Core','M51 59C55 60 58 60 60.5 59C61 68 60.5 80 57.5 92C55.5 98 52.5 103 51 104Z'],
+  ['Core','M62.5 58.500C65 57.5 67 56 68.3 54C68.8 62 66.5 72 65.5 80C64.5 86 61.5 90 60 91C62.2 80 63 68 62.5 58.500Z'],
+  ['Quads','M53 106C58 103 62 97 66 91C69 98 69.3 112 67 126C66 134 64 140 61 141C57 139 54 130 53 118Z']];
+const BODY_B=[['Back','M51 28L54.5 30C57 35 63 37 67 39C66 44 67 49 69.3 55C70 64 66.5 74 62 82C58.5 86 54 88 51 89Z'],
+  ['Shoulders','M69 39.500C75 40 78 46 77.8 53.500C74 53.5 70.5 51 69.3 47C68.3 44 68.2 41 69 39.500Z'],
+  ['Triceps','M71 53.500C74 55 77 55.5 78 57.500C79 64 80 69 80 74C77 75 74.5 73 73.5 70C71.8 65 71 59 71 53.500Z'],
+  ['Glutes','M51 91.500C56 88.5 62 86.5 65.5 87C69 93 69.5 101 66.5 106C61 110 54.5 110 51 106Z'],
+  ['Hamstrings','M52 111C57 113 63 112 68.3 108C69 120 66.5 132 64.5 141C60 144 56 143 54.5 140C53 130 52 120 52 111Z'],
+  ['Calves','M55 148C58 145 63 145 64.8 148C65.8 155 64.5 163 62 170C59 172 56.5 170 55.8 166C54.5 160 54.3 153 55 148Z']];
+function bodyFig(shapes,by,label){
+  const half=`<path class="mb-s" d="${BODY_SIL}"/>${shapes.map(([g,d])=>`<path class="mb-m mz-${by[g].st}" d="${d}" onclick="muscleSheet('${g}')"/>`).join('')}`;
+  return `<figure><svg viewBox="2 2 96 194" role="img" aria-label="${label} of the body, coloured by progress">
+    <g transform="translate(-9 0) scale(1.18 1)">${half}</g><g transform="translate(109 0) scale(-1.18 1)">${half}</g></svg><figcaption>${label}</figcaption></figure>`;
+}
+const ST_ICO={up:'M4 11 9 5l5 6',down:'M4 7l5 6 5-6',flat:'M4 6.5h10M4 11.5h10',new:'M9 4v10M4 9h10',off:'M6.5 5v8M11.5 5v8'};
+const stIco=k=>`<svg class="mz-i mz-${k}" viewBox="0 0 18 18" aria-hidden="true"><path d="${ST_ICO[k]}"/></svg>`;
+const listAnd=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function stHeadline(m){
+  const w=k=>m.filter(x=>x.st===k).map(x=>x.g),up=w('up'),dn=w('down'),off=w('off');
+  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1),low=a=>listAnd(a).toLowerCase();
+  const h=up.length?`${cap(low(up))} ${up.length>1||/s$/.test(up[0])?'are':'is'} getting stronger.`:dn.length?`${cap(low(dn))} slipped.`:'Nothing has moved much yet.';
+  const p=[];if(dn.length&&up.length)p.push(`${cap(low(dn))} slipped.`);
+  if(off.length)p.push(`No sets in 2 weeks for ${low(off)}.`);
+  return `<h2 class="mz-h">${h}</h2>${p.length?`<p class="mz-p">${p.join(' ')}</p>`:''}`;
+}
+function setSRange(n){stRange=n;sv('nf4_strange',n);renderStats()}
 function renderStats(){
   const el=document.getElementById('s-body');
-  if(typeof Chart==='undefined'){el.innerHTML=`<div class="blank"><p>Charts need a connection the first time. Open Stats once while online and they'll work offline after that.</p></div>`;return}
-  ['str','vol','wt'].forEach(cDestroy);
-  if(sTab==='str')return statsStrength(el);
-  if(sTab==='vol')return statsVol(el);
-  return statsBody(el);
+  if(!sessions.some(s=>(s.exercises||[]).length)){el.innerHTML='<div class="blank"><p>Log a workout and your muscles show up here.</p></div>'+stBodyRow();return}
+  const m=muscleStats(),by=Object.fromEntries(m.map(x=>[x.g,x]));
+  const ord={up:0,flat:1,down:2,new:3,off:4};
+  const rows=[...m].sort((a,b)=>ord[a.st]-ord[b.st]||(b.p||0)-(a.p||0));
+  el.innerHTML=`${stHeadline(m)}
+    <div class="mz-rg" role="group" aria-label="Compare over">${ST_RANGES.map(([n,l])=>`<button class="${n===stRange?'on':''}" aria-pressed="${n===stRange}" onclick="setSRange(${n})">${l}</button>`).join('')}</div>
+    <div class="mb">${bodyFig(BODY_F,by,'Front')}${bodyFig(BODY_B,by,'Back')}</div>
+    <div class="mz-lg">${['up','flat','down','off'].map(k=>`<span><i class="mz-${k}"></i>${ST_L[k]}</span>`).join('')}</div>
+    <div class="mz-hd"><span>Muscle</span><span>Sets, 7 days</span><span>Strength</span></div>
+    ${rows.map(stRow).join('')}
+    ${stBodyRow()}`;
 }
-function allExNames(){const s=new Set();sessions.forEach(x=>(x.exercises||[]).forEach(e=>{
-  if((e.sets||[]).some(t=>t.done))s.add(e.name)}));return [...s].sort()}
-function strengthOptions(names){
-  const groups={};
-  names.forEach(n=>{const k=FAM_OF[n]?FAMILY[FAM_OF[n]].l:(grp(n)||'Other');(groups[k]=groups[k]||[]).push(n)});
-  return Object.keys(groups).sort().map(k=>`<optgroup label="${esc(k)}">${groups[k].map(n=>
-    `<option value="${esc(n)}">${esc(n)} · ${EQS[getEq(n).t]}</option>`).join('')}</optgroup>`).join('');
+function stRow(x){
+  const [lo,hi]=x.t,max=hi*1.15,w=v=>Math.min(100,v/max*100).toFixed(1);
+  const sub=x.st==='off'?(x.last?`Last trained ${agoTxt(x.last)}`:'No sets logged'):x.p==null?ST_L.new:`${ST_L[x.st]}, ${x.n} lift${x.n>1?'s':''} compared`;
+  return `<button class="mz-r" onclick="muscleSheet('${x.g}')">
+    <span class="mz-n"><b>${x.g}</b><span>${sub}</span></span>
+    <span class="mz-m"><span class="mz-c"><b>${x.sets}</b> of ${lo}–${hi}</span>
+      <span class="mz-t"><i class="mz-z" style="left:${w(lo)}%;width:${(w(hi)-w(lo)).toFixed(1)}%"></i><i class="mz-f" style="width:${w(x.sets)}%"></i></span></span>
+    <span class="mz-v">${stIco(x.st)}${x.st==='off'||x.p==null?'':`<b>${pctTxt(x.p)}</b>`}</span></button>`;
 }
-function statsStrength(el){
-  const names=allExNames();
-  el.innerHTML=`<div class="band"><div class="eyebrow" style="margin-bottom:10px">Lift progress</div>
-    <select class="in" id="st-ex" onchange="drawStrength()">${strengthOptions(names)}</select>
-    <div style="font-size:11.5px;color:var(--ink3);margin-top:8px">Each machine is tracked on its own &mdash; a plate-loaded and a pin-stack press never share a line.</div>
-    <div class="chart"><canvas id="c-str"></canvas></div>
-    <div id="st-info" style="margin-top:12px"></div></div>`;
-  if(names.length)drawStrength();else el.innerHTML+=`<div class="blank"><p>Log some lifts first.</p></div>`;
+function stBodyRow(){
+  const b=[...body].filter(x=>+x.weight).sort((a,c)=>a.date>c.date?1:-1),l=b[b.length-1];
+  return `<div class="mz-hd" style="margin-top:26px"><span>Bodyweight</span></div>
+    <button class="mz-r" onclick="bodySheet()"><span class="mz-n"><b>${l?`${l.weight} kg`:'No weigh-in yet'}</b>
+    <span>${l?`Weighed ${agoTxt(l.date)}`:'Add your first one'}</span></span>
+    <span class="mz-w">${b.length>1?sparkLine(b.slice(-12).map(x=>({d:x.date,v:+x.weight})),{w:120,h:34}):''}</span>${svgI('chev')}</button>`;
 }
-function drawStrength(){
-  cDestroy('str');
-  const n=document.getElementById('st-ex')?.value;if(!n)return;
-  const pts=[];
-  sessions.forEach(s=>{
-    const e=(s.exercises||[]).find(x=>x.name===n);if(!e)return;
-    const d=(e.sets||[]).filter(x=>x.done&&!x.warmup&&+x.weight&&+x.reps);
-    if(!d.length)return;
-    let best=0,bs=null;
-    d.forEach(x=>{const v=e1rm(sLoad(n,x.weight),+x.reps);if(v>best){best=v;bs=x}});
-    if(best)pts.push({x:s.date,y:best,w:bs.weight,r:bs.reps});
-  });
-  pts.sort((a,b)=>a.x>b.x?1:-1);
-  charts.str=new Chart(document.getElementById('c-str'),{type:'line',
-    data:{labels:pts.map(p=>p.x.slice(5)),datasets:[{data:pts.map(p=>p.y),
-      borderColor:(EQ[getEq(n).t]||EQ.cable).c,backgroundColor:(EQ[getEq(n).t]||EQ.cable).c+'1f',fill:true,tension:.32,pointRadius:3,pointBackgroundColor:(EQ[getEq(n).t]||EQ.cable).c}]},
-    options:{...chartOpts(),plugins:{legend:{display:false},tooltip:{callbacks:{
-      label:c=>`e1RM ${c.parsed.y}kg (${pts[c.dataIndex].w}×${pts[c.dataIndex].r})`}}}}});
-  const i=document.getElementById('st-info');
-  if(pts.length>=2){
-    const f=pts[0],l=pts[pts.length-1],g=+(l.y-f.y).toFixed(1);
-    i.innerHTML=`<div class="g3">
-      <div class="sm-c"><div class="d sm-v">${l.w}kg</div><div class="sm-l">best set</div></div>
-      <div class="sm-c"><div class="d sm-v" style="color:var(--warn)">${l.y}kg</div><div class="sm-l">est 1RM</div></div>
-      <div class="sm-c"><div class="d sm-v" style="color:${g>=0?'var(--go)':'var(--hot)'}">${g>=0?'+':''}${g}</div><div class="sm-l">kg gained</div></div></div>
-      <div style="font-size:11.5px;color:var(--ink3);text-align:center;margin-top:9px">${pts.length} sessions logged</div>`;
-  } else i.innerHTML='<p style="font-size:13px;color:var(--ink2);text-align:center">Log this lift twice to see a trend.</p>';
+// Time-true x axis. The end dot is HTML-free and ringed in the surface colour.
+function sparkLine(pts,o){
+  const {w,h}=o,t=pts.map(p=>+new Date(p.d+'T12:00:00')),v=pts.map(p=>p.v),pad=6;
+  const t0=t[0],t1=t[t.length-1]||t0+1,lo=Math.min(...v),hi=Math.max(...v),r=Math.max(hi-lo,hi*.06)||1,mid=(hi+lo)/2;
+  const X=i=>t1===t0?w/2:pad+(t[i]-t0)/(t1-t0)*(w-2*pad),Y=i=>h/2-(v[i]-mid)/r*(h-2*pad);
+  const xy=pts.map((_,i)=>[+X(i).toFixed(1),+Y(i).toFixed(1)]);
+  return `<svg class="mk ${o.cls||''}" viewBox="0 0 ${w} ${h}" ${o.attrs||''} aria-hidden="true"><polyline points="${xy.map(p=>p.join()).join(' ')}"/>
+    ${o.dots?xy.slice(0,-1).map(p=>`<circle class="mk-d" cx="${p[0]}" cy="${p[1]}" r="2"/>`).join(''):''}
+    <circle class="mk-e" cx="${xy[xy.length-1][0]}" cy="${xy[xy.length-1][1]}" r="4"/></svg>`;
 }
-function statsVol(el){
-  const cut=new Date();cut.setDate(cut.getDate()-7);const cs=iso(cut);
-  const sets={};
-  sessions.filter(s=>s.date>=cs).forEach(s=>(s.exercises||[]).forEach(e=>{
-    const g=grp(e.name);if(!g)return;
-    sets[g]=(sets[g]||0)+(e.sets||[]).filter(x=>x.done&&!x.warmup).length;
-  }));
-  const order=['Chest','Back','Shoulders','Biceps','Triceps','Quads','Hamstrings','Glutes','Calves','Core'];
-  el.innerHTML=`<div class="band" style="padding-top:0">
-    <div class="band-hd"><h2>Weekly load</h2><span class="meta">last 7 days</span></div>
-    <div class="mu">${order.map(g=>{
-      const n=sets[g]||0,[lo,hi]=TARGETS[g]||[8,14];
-      const c=!n?'var(--ink3)':n<lo?'var(--warn)':n<=hi?'var(--go)':'var(--hot)';
-      return `<div class="mu-i"><div class="mu-n">${g}</div>
-        <div class="d mu-v" style="color:${c}">${n}</div>
-        <div class="mu-t">target ${lo}&ndash;${hi}</div></div>`}).join('')}</div>
-    <div class="notice">Green sits inside the growth band. Amber is under it. Red is more than you are
-      likely to recover from &mdash; more sets past that point add fatigue, not muscle.</div></div>
-  <div class="band"><div class="band-hd"><h2>Session volume</h2><span class="meta">last 14 lifts</span></div>
-    <div class="chart"><canvas id="c-vol"></canvas></div></div>`;
-  const w=sessions.filter(s=>typeKind(s.type)==='lift').slice(-14);
-  charts.vol=new Chart(document.getElementById('c-vol'),{type:'bar',
-    data:{labels:w.map(s=>s.date.slice(5)),datasets:[{data:w.map(sessionVol),
-      backgroundColor:w.map(s=>typeColor(s.type)),borderRadius:4,barPercentage:.62}]},options:chartOpts()});
+let msPts=[];
+function muscleSheet(g){
+  const x=muscleStats().find(m=>m.g===g);if(!x)return;
+  const rl=stRange?`the last ${ST_RANGES.find(r=>r[0]===stRange)[1]}`:'your whole log';
+  const many=x.lifts.filter(l=>l.c),one=x.lifts.filter(l=>!l.c);
+  msPts=many.map(l=>l.pts);
+  const wk=[...Array(8)].map((_,i)=>{const a=dayOff(-6-7*(7-i)),b=dayOff(-7*(7-i));let n=0;
+    sessions.forEach(s=>{if(s.date>=a&&s.date<=b)(s.exercises||[]).forEach(e=>{if(grp(e.name)===g)n+=(e.sets||[]).filter(q=>q.done&&!q.warmup).length})});return {n,a,b}});
+  const [lo,hi]=x.t,mx=Math.max(hi,...wk.map(k=>k.n))*1.05;
+  const say=x.p==null?`Do the same ${g.toLowerCase()} lift twice in ${rl} and the change shows here.`
+    :`${x.p?`${x.p>0?'Up':'Down'} ${Math.abs(x.p)}%`:'No change'} over ${rl}, the middle result of ${x.n} lift${x.n>1?'s':''}.`;
+  openSheet(`<div class="sheet-h mq-h">${g}<span>${stIco(x.st)}${ST_L[x.st]}</span></div>
+    <div class="sheet-p">${say}${x.last?` Last trained ${agoTxt(x.last)}.`:''}</div>
+    <div class="mq-k"><b>Sets per week</b><span>Target ${lo}–${hi}</span></div>
+    <div class="mq-b" role="img" aria-label="Sets per week, oldest first: ${wk.map(k=>k.n).join(', ')}">
+      <i class="mq-z" style="bottom:${lo/mx*100}%;height:${(hi-lo)/mx*100}%"></i>
+      ${wk.map((k,i)=>`<span class="${i===7?'now':''}"><em>${k.n||''}</em><i style="height:${k.n/mx*100}%"></i></span>`).join('')}</div>
+    <div class="mq-x"><span>8 weeks ago</span><span>Last 7 days</span></div>
+    ${many.length?`<div class="mq-k" style="margin-top:26px"><b>Every ${g.toLowerCase()} lift</b><span>Drag a line to see each day</span></div>`:''}
+    ${many.map((l,i)=>`<div class="mq-l"><div class="mq-t"><b>${esc(l.n)}</b><span>${stIco(l.c.odd?'flat':stOf(l.c.p))}${pctTxt(l.c.p)}</span></div>
+      ${sparkLine(l.pts,{w:330,h:64,dots:1,cls:'mq-s st-'+(l.c.odd?'flat':stOf(l.c.p)),attrs:`data-i="${i}" onpointerdown="msMove(event)" onpointermove="msMove(event)" onpointerleave="msOut(event)" onpointercancel="msOut(event)"`})}
+      <div class="mq-c" id="mq-c${i}">${msCap(l.c)}</div>${l.c.odd?'<div class="mq-q">Not counted: a jump this big is usually a different machine or a change in how the weight was logged.</div>':''}</div>`).join('')}
+    ${one.length?`<div class="mq-k" style="margin-top:26px"><b>Done once</b><span>No comparison yet</span></div>
+      ${one.map(l=>`<div class="mq-o"><span>${esc(l.n)}</span><span>${setTxt(l.pts[0].x)}</span></div>`).join('')}`:''}
+    <p class="mq-f">Each lift is compared only with itself. Strength is the estimated one-rep max of your best set, so more weight or more reps both count.</p>`);
+  const si=document.querySelector('.sheet-in');if(si)si.scrollTop=0;
 }
-function statsBody(el){
-  el.innerHTML=`<div class="band"><div class="eyebrow" style="margin-bottom:10px">Log weight</div>
-      <div class="g2"><div class="fld"><label>Weight kg</label><input class="in" type="number" id="bw" step="0.1" inputmode="decimal" placeholder="72.5"/></div>
-      <div class="fld"><label>Date</label><input class="in" type="date" id="bd"/></div></div>
-      <button class="b b-hot b-wide" onclick="saveBody()">Save</button></div>
-    <div class="band"><div class="eyebrow">Weight trend</div><div class="chart"><canvas id="c-wt"></canvas></div></div>
-    ${body.length?`<div class="band"><div class="eyebrow" style="margin-bottom:8px">History</div>
-      ${[...body].sort((a,b)=>a.date>b.date?-1:1).slice(0,12).map(b=>
-        `<div class="lr"><span>${fmtD(b.date)}</span><b>${b.weight} kg</b></div>`).join('')}</div>`:''}`;
-  document.getElementById('bd').value=today();
-  const s=[...body].sort((a,b)=>a.date>b.date?1:-1).slice(-20);
-  charts.wt=new Chart(document.getElementById('c-wt'),{type:'line',
-    data:{labels:s.map(x=>x.date.slice(5)),datasets:[{data:s.map(x=>x.weight),
-      borderColor:'#e8402a',backgroundColor:'rgba(232,64,42,.12)',fill:true,tension:.3,pointRadius:3}]},
-    options:chartOpts()});
+const dShort=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const msCap=c=>`<span>${dShort(c.a.d)}: <b>${setTxt(c.a.x)}</b></span><span>${dShort(c.b.d)}: <b>${setTxt(c.b.x)}</b></span>`;
+function msMove(e){
+  const s=e.currentTarget,i=+s.dataset.i,p=msPts[i];if(!p)return;
+  const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*330,cs=[...s.querySelectorAll('circle')];
+  let k=0,bd=1e9;cs.forEach((c,j)=>{const d=Math.abs(+c.getAttribute('cx')-x);if(d<bd){bd=d;k=j}});
+  cs.forEach((c,j)=>c.classList.toggle('hit',j===k));
+  document.getElementById('mq-c'+i).innerHTML=`<span>${dShort(p[k].d)}: <b>${setTxt(p[k].x)}</b></span><span>${+p[k].x.weight?`about ${Math.round(p[k].v)} kg for one rep`:''}</span>`;
 }
-function saveBody(){
-  const w=parseFloat(document.getElementById('bw').value),d=document.getElementById('bd').value||today();
-  if(!w||w<30||w>250){toast('Enter a valid weight');return}
-  body=body.filter(x=>x.date!==d);body.push({date:d,weight:w});
-  body.sort((a,b)=>a.date>b.date?1:-1);sv(K.b,body);
-  toast('Weight saved');renderStats();
+function msOut(e){
+  const s=e.currentTarget,i=+s.dataset.i;s.querySelectorAll('.hit').forEach(c=>c.classList.remove('hit'));
+  if(msPts[i])document.getElementById('mq-c'+i).innerHTML=msCap(liftChange(msPts[i]));
+}
+function bodySheet(){
+  const b=[...body].filter(x=>+x.weight).sort((a,c)=>a.date>c.date?1:-1);
+  openSheet(`<div class="sheet-h">Bodyweight</div>
+    ${b.length>1?`<div style="margin-top:16px">${sparkLine(b.slice(-20).map(x=>({d:x.date,v:+x.weight})),{w:330,h:90,dots:1,cls:'mq-s'})}</div>`:''}
+    <button class="b b-hot b-wide" style="margin-top:16px" onclick="fuelSheet('weigh')">Weigh in</button>
+    ${b.length?`<div class="mq-k" style="margin-top:24px"><b>Weigh-ins</b></div>${[...b].reverse().slice(0,12).map(x=>`<div class="mq-o"><span>${fmtD(x.date)}</span><span>${x.weight} kg</span></div>`).join('')}`:''}`);
 }
 
 // ═══ PLAN ═══
