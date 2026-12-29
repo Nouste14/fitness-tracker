@@ -40,7 +40,10 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS), plus `zxing
 
 - Body scans: `nf4_scans` (`scans`, backup key `bs`), every `BS_MONTHS` = 2 months. `bsSheet` shows the latest with changes since the previous one, `bsForm`/`bsPhotos` add one (Claude reads the screens, Nour confirms), `bsDue()` drives the coach reminder. Health data stays in the owner-only db: never put scan values in the public page or the repo.
 
+- Goal is a lean gain, not a bulk (Nour, 29 Dec 2026): `PROF_DEF` +150 kcal, +0.15 kg/week. The coach judges the weight trend against `gainLo()`/`gainHi()` and the waist (`waists()`, `waistTrend()`, typed in the Weigh in sheet every 2 weeks) at +1 cm a month.
+
 ## Data compatibility
+- `RENAMED` / `applyRenames()` moves history to a better exercise name on every load and restore ("Smith Machine Squat" was the Matrix Perfect Squat). A real Smith squat is `Squat (Smith Machine)`: never reuse an old name.
 - Storage keys are `nf4_*`. The backup format is v4 (`{app,v:4,fmt:'gz',d}`), and the payload adds `x` (custom exercises), `f` (fuel) and `pf` (profile). Old backups still import.
 - Before shipping, check that historical `sessionVol` and `bestE1` are unchanged against a real backup.
 
