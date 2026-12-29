@@ -38,6 +38,8 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS), plus `zxing
 - A lift is only compared with itself (`liftChange`: best of first 2 vs last 2 sessions in the range `nf4_strange`, days, 0 = all). A muscle's number is the median of its lifts; jumps of +50% / −40% or more are shown but not counted (`odd`: machine or logging change). No sets for 14 days = "Not trained lately".
 - Its CSS classes use the prefixes `mz-`, `mq-`, `mb-`, `mk-` (`st-` belongs to the logger).
 
+- Strength targets top the Stats page (`sgSection`, `sgSheet`): `prof.goals.lifts` `[[name,weight,reps]]` with `from`/`by`, compared in e1RM. The bar is now/target, the tick is today's pace, the sheet shows history plus the monthly path and next step. The numbers live only in the private profile. CSS prefix `sg-`.
+
 - Body scans: `nf4_scans` (`scans`, backup key `bs`), every `BS_MONTHS` = 2 months. `bsSheet` shows the latest with changes since the previous one, `bsForm`/`bsPhotos` add one (Claude reads the screens, Nour confirms), `bsDue()` drives the coach reminder. The sheet also draws what the weight is made of (`bsMake`), healthy-range gauges (`BS_R`) and progress to targets kept in `prof.goals` `{by,t:{key:[from,to]}}` (`bsGoals`); `prof.born` is `YYYY-MM`. Health data stays in the owner-only db: never put scan values in the public page or the repo.
 
 - Goal is a lean gain, not a bulk (Nour, 29 Dec 2026): `PROF_DEF` +150 kcal, +0.15 kg/week. The coach judges the weight trend against `gainLo()`/`gainHi()` and the waist (`waists()`, `waistTrend()`, typed in the Weigh in sheet every 2 weeks) at +1 cm a month.
