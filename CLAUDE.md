@@ -38,6 +38,8 @@ Single-file PWA: everything lives in `index.html` (CSS, markup, JS), plus `zxing
 - A lift is only compared with itself (`liftChange`: best of first 2 vs last 2 sessions in the range `nf4_strange`, days, 0 = all). A muscle's number is the median of its lifts; jumps of +50% / −40% or more are shown but not counted (`odd`: machine or logging change). No sets for 14 days = "Not trained lately".
 - Its CSS classes use the prefixes `mz-`, `mq-`, `mb-`, `mk-` (`st-` belongs to the logger).
 
+- Body scans: `nf4_scans` (`scans`, backup key `bs`), every `BS_MONTHS` = 2 months. `bsSheet` shows the latest with changes since the previous one, `bsForm`/`bsPhotos` add one (Claude reads the screens, Nour confirms), `bsDue()` drives the coach reminder. Health data stays in the owner-only db: never put scan values in the public page or the repo.
+
 ## Data compatibility
 - Storage keys are `nf4_*`. The backup format is v4 (`{app,v:4,fmt:'gz',d}`), and the payload adds `x` (custom exercises), `f` (fuel) and `pf` (profile). Old backups still import.
 - Before shipping, check that historical `sessionVol` and `bestE1` are unchanged against a real backup.
